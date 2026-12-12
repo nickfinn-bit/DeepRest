@@ -164,6 +164,15 @@ export function thirdParties(siteHost) {
       `src/data/calendly-third-parties.json has hosts or stored items that src/lib/third-parties.mjs does not identify: ${unknown.join('; ')}. Identify each, with a source, before building.`,
     );
   }
+  // The privacy policy says what each service that loads whatever the answer collects, and
+  // links to its policy: one measured there without both stops the build, rather than
+  // publishing a gap. (A measurement taken behind a DNS filter can put optional trackers here.)
+  const undescribed = always.services.map(service).filter((s) => !s.collects || !s.privacy);
+  if (undescribed.length) {
+    throw new Error(
+      `src/data/calendly-third-parties.json shows ${undescribed.map((s) => s.name).join('; ')} loading even with Calendly's optional cookies declined, but src/lib/third-parties.mjs gives no "collects" and "privacy" for them. Re-measure (scripts/verify/calendly.mjs), or describe them, with a source, before building.`,
+    );
+  }
   const seen = new Set(always.items.map(itemKey));
   return {
     checked: data.checked,
