@@ -17,7 +17,8 @@ try {
   result.buildOutput = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'build.mjs'), '--strict', `--out=${out}`]).toString().trim();
   result.strictBuildSucceeded = true;
   const html = fs.readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html'));
-  result.pages = html.length;
+  // The design studies at /designs/ (built while src/preview/ exists) are not site pages.
+  result.pages = html.filter((f) => f.split(/[\\/]/)[0] !== 'designs').length;
   result.pagesStillShowingPlaceholders = html.filter((f) => /data-ph=|class="ph/.test(fs.readFileSync(path.join(out, f), 'utf8')));
   const book = fs.readFileSync(path.join(out, 'book', 'index.html'), 'utf8');
   result.calendlyUrl = typeof config.calendly.url === 'string' ? config.calendly.url : null;
