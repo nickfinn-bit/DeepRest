@@ -1,5 +1,5 @@
 {
-  "checked": "2026-10-27T08:41:00.863Z",
+  "checked": "2026-12-12T02:36:41.431Z",
   "declined": {
     "hosts": [
       "accounts.google.com",
@@ -19,7 +19,7 @@
       {
         "name": "__cf_bm",
         "domain": ".calendly.com",
-        "seconds": 1769
+        "seconds": 1767
       },
       {
         "name": "_cfuvid",
@@ -29,17 +29,22 @@
       {
         "name": "OptanonAlertBoxClosed",
         "domain": ".calendly.com",
-        "seconds": 31535987
+        "seconds": 31535988
       },
       {
         "name": "OptanonConsent",
         "domain": ".calendly.com",
-        "seconds": 31535987
+        "seconds": 31535988
       },
       {
         "name": "m",
         "domain": "m.stripe.com",
-        "seconds": 34559995
+        "seconds": 34559996
+      },
+      {
+        "name": "_GRECAPTCHA",
+        "domain": "www.recaptcha.net",
+        "seconds": 15551984
       }
     ],
     "storage": [
@@ -92,7 +97,6 @@
       "m.stripe.com",
       "m.stripe.network",
       "notifier-configs.airbrake.io",
-      "survey.survicate.com",
       "www.google-analytics.com",
       "www.googletagmanager.com",
       "www.gstatic.com",
@@ -102,7 +106,7 @@
       {
         "name": "__cf_bm",
         "domain": ".calendly.com",
-        "seconds": 1779
+        "seconds": 1761
       },
       {
         "name": "_cfuvid",
@@ -112,17 +116,22 @@
       {
         "name": "OptanonAlertBoxClosed",
         "domain": ".calendly.com",
-        "seconds": 31535987
+        "seconds": 31535985
       },
       {
         "name": "OptanonConsent",
         "domain": ".calendly.com",
-        "seconds": 31535987
+        "seconds": 31535985
       },
       {
         "name": "m",
         "domain": "m.stripe.com",
         "seconds": 34559994
+      },
+      {
+        "name": "_GRECAPTCHA",
+        "domain": "www.recaptcha.net",
+        "seconds": 15551981
       }
     ],
     "storage": [
@@ -139,12 +148,22 @@
       {
         "type": "local",
         "origin": "https://calendly.com",
+        "key": "ajs_user_id"
+      },
+      {
+        "type": "local",
+        "origin": "https://calendly.com",
         "key": "sprig.anon.env.vid.map"
       },
       {
         "type": "local",
         "origin": "https://calendly.com",
         "key": "userleap.ids"
+      },
+      {
+        "type": "session",
+        "origin": "https://calendly.com",
+        "key": "sprig.pendingCount"
       },
       {
         "type": "session",
