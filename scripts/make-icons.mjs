@@ -10,7 +10,7 @@ const browser = await puppeteer.launch();
 try {
   const page = await browser.newPage();
   await page.setViewport({ width: 180, height: 180 });
-  await page.setContent(`<body style="margin:0;width:180px;height:180px;display:grid;place-items:center;background:#fbf9f5">${svg}</body>`);
+  await page.setContent(`<body style="margin:0;width:180px;height:180px;display:grid;place-items:center;background:#f4efe8">${svg}</body>`);
   await page.screenshot({ path: path.join(ROOT, 'src/assets/img/apple-touch-icon.png') });
 } finally {
   await browser.close();
