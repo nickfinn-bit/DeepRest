@@ -1,7 +1,7 @@
 {
   "testedAt": "https://deepestrest.com/",
   "live": true,
-  "writtenAt": "2026-10-27T09:54:56.715Z",
+  "writtenAt": "2026-12-12T11:47:42.513Z",
   "placeholders": 0,
   "placeholderKeys": [],
   "missingFromPlaceholdersMd": [],
@@ -15,6 +15,13 @@
       "protectedTitles": [],
       "clinicalClaims": [],
       "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "Five years mentoring students and young adults",
+        "A 100% satisfaction rate across 23 clients",
+        "The first five sessions free, as a diagnostic"
+      ],
       "headline": {
         "satisfaction": true,
         "freeDiagnostic": true,
@@ -28,7 +35,13 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?",
+        "The first five sessions free, as a diagnostic"
+      ]
     },
     {
       "page": "about",
@@ -37,7 +50,44 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "He grew up in Hong Kong",
+        "He engaged with psychology and studied it",
+        "He went to Imperial, where he continued studying it",
+        "He is going on to Cambridge to do an education and educational psychology degree",
+        "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?",
+        "Five years mentoring students and young adults",
+        "A 100% satisfaction rate across 23 clients",
+        "The first five sessions free, as a diagnostic"
+      ],
+      "photo": {
+        "shown": true,
+        "alt": "Nick Finnemore",
+        "files": [
+          {
+            "src": "img/nick-finnemore-800.jpg",
+            "width": 800,
+            "height": 800,
+            "onPage": true,
+            "measured": "800x800",
+            "bytes": 49746,
+            "pass": true
+          },
+          {
+            "src": "img/nick-finnemore-400.jpg",
+            "width": 400,
+            "height": 400,
+            "onPage": true,
+            "measured": "400x400",
+            "bytes": 17946,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
     },
     {
       "page": "faq",
@@ -46,7 +96,19 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "He grew up in Hong Kong",
+        "He engaged with psychology and studied it",
+        "He went to Imperial, where he continued studying it",
+        "He is going on to Cambridge to do an education and educational psychology degree",
+        "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?",
+        "Five years mentoring students and young adults",
+        "A 100% satisfaction rate across 23 clients",
+        "The first five sessions free, as a diagnostic"
+      ]
     },
     {
       "page": "book",
@@ -55,7 +117,12 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "The first five sessions free, as a diagnostic"
+      ]
     },
     {
       "page": "contact",
@@ -64,7 +131,12 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": [
+        "The first five sessions free, as a diagnostic"
+      ]
     },
     {
       "page": "privacy",
@@ -73,7 +145,10 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": []
     },
     {
       "page": "cookies",
@@ -82,7 +157,10 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": []
     },
     {
       "page": "404",
@@ -91,7 +169,10 @@
       "flags": [],
       "protectedTitles": [],
       "clinicalClaims": [],
-      "retired": []
+      "retired": [],
+      "beyond": [],
+      "caveats": [],
+      "hisFacts": []
     }
   ],
   "inventedFacts": 0,
@@ -197,7 +278,7 @@
           "He is young, and that has played to his advantage."
         ]
       ],
-      "fix": "Heading “Five years of mentoring”, over the three facts.",
+      "fix": "Heading “Five years of mentoring”, over his three figures.",
       "pattern": "/\\bhe is young\\b|\\byoung, and\\b|\\badvantage\\b|\\bbeing young\\b|\\b(his|Nick’s|Nick's) (youth|age)\\b|\\bclose (to you )?in age\\b/i",
       "left": []
     },
@@ -267,7 +348,7 @@
           "27 October 2026"
         ]
       ],
-      "fix": "“Mentoring, not therapy”: mentoring is not therapy or medical care. How sessions are held is listed under _dropped in site.config.json; the contact page’s line about talking when you meet is removed.",
+      "fix": "Removed. How sessions are held is listed under _dropped in site.config.json; the pages give only his approach, in his words: “His approach has always been practical: what exercises can we do to create a tangible improvement week on week?” The contact page’s line about talking when you meet is removed.",
       "pattern": "/\\bone-to-one\\b|\\bon your side\\b|\\bpractical(,)? (one-to-one )?support\\b|\\btime to talk\\b|\\bwhen you meet\\b/i",
       "left": []
     },
@@ -335,7 +416,7 @@
           "Nick is not a medical or mental health professional."
         ]
       ],
-      "fix": "“Nick is a mentor, and mentoring is not therapy or medical care.” His background is not one of his facts.",
+      "fix": "Removed. His background is given only in his own words (Hong Kong; psychology; Imperial; going on to Cambridge), and BEYOND bars any detail he has not given.",
       "pattern": "/\\bmental health professional\\b|\\b(qualified|qualifications?|accredited|accreditation|trained (in|as)|training in|degree in|years of experience)\\b/i",
       "left": []
     },
@@ -414,7 +495,7 @@
   ],
   "calendar": {
     "measured": true,
-    "checked": "2026-10-27T08:40:48.074Z",
+    "checked": "2026-12-12T11:08:50.232Z",
     "location": "Web conferencing details provided upon confirmation.",
     "description": "DeepRest mentoring with Nick Finnemore. Your first five sessions are free, as a diagnostic. Book one session at a time here.",
     "retired": [],
@@ -422,9 +503,176 @@
     "clinicalClaims": [],
     "pass": true
   },
+  "hisFacts": {
+    "onAbout": 8,
+    "of": 8,
+    "list": [
+      {
+        "fact": "He grew up in Hong Kong",
+        "words": "grew up in Hong Kong",
+        "onAbout": true,
+        "pages": [
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "He engaged with psychology and studied it",
+        "words": "engaged with psychology and studied it",
+        "onAbout": true,
+        "pages": [
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "He went to Imperial, where he continued studying it",
+        "words": "went to Imperial, where he continued studying it",
+        "onAbout": true,
+        "pages": [
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "He is going on to Cambridge to do an education and educational psychology degree",
+        "words": "is going on to Cambridge to do an education and educational psychology degree",
+        "onAbout": true,
+        "pages": [
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?",
+        "words": "approach has always been practical: what exercises can we do to create a tangible improvement week on week?",
+        "onAbout": true,
+        "pages": [
+          "mentoring",
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "Five years mentoring students and young adults",
+        "words": "mentored students and young adults for five years",
+        "onAbout": true,
+        "pages": [
+          "home",
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "A 100% satisfaction rate across 23 clients",
+        "words": "100% satisfaction rate across 23 clients",
+        "onAbout": true,
+        "pages": [
+          "home",
+          "about",
+          "faq"
+        ]
+      },
+      {
+        "fact": "The first five sessions free, as a diagnostic",
+        "words": "first five sessions are free, as a diagnostic",
+        "onAbout": true,
+        "pages": [
+          "home",
+          "mentoring",
+          "about",
+          "faq",
+          "book",
+          "contact"
+        ]
+      }
+    ]
+  },
+  "beyondHisFacts": 0,
+  "beyondList": [
+    {
+      "claim": "A course title or degree name",
+      "pattern": "/\\b(BSc|BA|MSc|MA|MEd|MPhil|PhD|DPhil|PsyD|EdD|PGCE|Tripos)\\b|\\bbachelor|\\bmaster['’]?s\\b|\\bdoctora(te|l)\\b|\\bdegree in\\b/",
+      "left": []
+    },
+    {
+      "claim": "A grade or class of degree",
+      "pattern": "/\\bfirst[- ]class\\b|\\b[12]:[12]\\b|\\bdistinction\\b|\\bhonours\\b|\\bwith merit\\b/i",
+      "left": []
+    },
+    {
+      "claim": "A college, faculty or department",
+      "pattern": "/\\b(Christ['’]s|Churchill|Clare|Corpus Christi|Darwin|Downing|Emmanuel|Fitzwilliam|Girton|Gonville|Caius|Homerton|Hughes Hall|Jesus|King['’]s|Lucy Cavendish|Magdalene|Murray Edwards|Newnham|Pembroke|Peterhouse|Queens['’]|Robinson|St Catharine['’]s|St Edmund['’]s|St John['’]s|Selwyn|Sidney Sussex|Trinity|Wolfson) College\\b|\\bHomerton\\b|\\bfaculty\\b|\\bdepartment of\\b/i",
+      "left": []
+    },
+    {
+      "claim": "His studies in another tense or form",
+      "pattern": "/\\b(graduated|graduate|alumn(us|a|i)|studies at|is studying|studying at|student at|studied at|offer from|accepted (at|to|by)|admitted to)\\b|\\bat Cambridge\\b|\\bCambridge (student|graduate|alumn)/i",
+      "left": []
+    },
+    {
+      "claim": "A qualification, registration or training",
+      "pattern": "/\\b(qualified|accredited|certified|licensed) (as|in|to|mentor|coach|practitioner)\\b|\\bqualifications?\\b|\\baccreditation\\b|\\bcertificate (in|of)\\b|\\btrained (as|in)\\b|\\btraining in\\b|\\bregistered (with|as)\\b/i",
+      "left": []
+    },
+    {
+      "claim": "Where he was born, his nationality or his languages",
+      "pattern": "/\\bborn\\b|\\bnationality\\b|\\bCantonese\\b|\\bMandarin\\b|\\bbilingual\\b/i",
+      "left": []
+    },
+    {
+      "claim": "Another university or school",
+      "pattern": "/\\b(Oxford|LSE|UCL|Harvard|Stanford|Yale|Princeton|University of|school of)\\b/i",
+      "left": []
+    }
+  ],
+  "caveats": 0,
+  "caveatPatterns": [
+    "/\\bSamaritans\\b/i",
+    "/\\bNHS\\b/",
+    "/\\b999\\b/",
+    "/\\b116 ?123\\b/",
+    "/\\bA&E\\b/",
+    "/\\bemergenc(y|ies)\\b/i",
+    "/\\burgent(ly)?\\b/i",
+    "/\\btherapy\\b/i",
+    "/\\bmedical care\\b/i",
+    "/\\bhealth professional\\b/i",
+    "/\\bGP\\b/"
+  ],
+  "studiedPhrases": [
+    "/\\bengaged with psychology and studied it\\b/i",
+    "/\\bstudied psychology\\b/i",
+    "/\\ban education and educational psychology degree\\b/i"
+  ],
+  "photo": {
+    "shown": true,
+    "alt": "Nick Finnemore",
+    "files": [
+      {
+        "src": "img/nick-finnemore-800.jpg",
+        "width": 800,
+        "height": 800,
+        "onPage": true,
+        "measured": "800x800",
+        "bytes": 49746,
+        "pass": true
+      },
+      {
+        "src": "img/nick-finnemore-400.jpg",
+        "width": 400,
+        "height": 400,
+        "onPage": true,
+        "measured": "400x400",
+        "bytes": 17946,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
   "thirdParties": {
     "measured": true,
-    "checked": "2026-10-27T08:41:00.863Z",
+    "checked": "2026-12-12T11:09:02.255Z",
     "unidentified": [],
     "services": {
       "always": {
@@ -434,22 +682,22 @@
         "extra": []
       },
       "accepted": {
-        "measured": 6,
-        "named": 6,
+        "measured": 5,
+        "named": 5,
         "missing": [],
         "extra": []
       }
     },
     "items": {
       "always": {
-        "measured": 11,
-        "named": 11,
+        "measured": 12,
+        "named": 12,
         "missing": [],
         "extra": []
       },
       "accepted": {
-        "measured": 3,
-        "named": 3,
+        "measured": 5,
+        "named": 5,
         "missing": [],
         "extra": []
       }
@@ -473,22 +721,6 @@
     {
       "text": "5",
       "source": "Nick's own words, his order of 19 October 2026 (site.config.json, _sources): five years of mentoring (shown as the figure 5 in the figures panel)"
-    },
-    {
-      "text": "999",
-      "source": "UK emergency number"
-    },
-    {
-      "text": "111",
-      "source": "NHS 111"
-    },
-    {
-      "text": "116 123",
-      "source": "Samaritans, https://www.samaritans.org/how-we-can-help/contact-samaritan/ (free, day or night, 365 days a year)"
-    },
-    {
-      "text": "365",
-      "source": "Samaritans page above: \"365 days a year\""
     },
     {
       "text": "0303 123 1113",
@@ -579,7 +811,11 @@
       "source": "how long a cookie on the cookie notice lasts, from the time it had left when scripts/verify/calendly.mjs measured it (src/data/calendly-third-parties.json)"
     },
     {
-      "text": "27 October 2026",
+      "text": "6 months",
+      "source": "how long a cookie on the cookie notice lasts, from the time it had left when scripts/verify/calendly.mjs measured it (src/data/calendly-third-parties.json)"
+    },
+    {
+      "text": "12 December 2026",
       "source": "date scripts/verify/calendly.mjs measured what the booking calendar loads (src/data/calendly-third-parties.json)"
     },
     {
@@ -595,7 +831,8 @@
     }
   ],
   "protectedPatterns": [
-    "/psycholog/i",
+    "/psycholog(?!y\\b)/i",
+    "/psychotherap/i",
     "/therapist/i",
     "/counsel+or/i",
     "/\\bcounsel+ing\\b/i",

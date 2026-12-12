@@ -1,6 +1,7 @@
 {
-  "testedAt": "http://localhost:4173/",
-  "live": false,
+  "testedAt": "https://deepestrest.com/",
+  "live": true,
+  "writtenAt": "2026-12-12T11:43:43.095Z",
   "inline": [
     {
       "width": 360,
@@ -12,8 +13,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -36,9 +37,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
-        "time pressed again",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -61,8 +61,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -85,8 +85,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -109,8 +109,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -133,8 +133,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -157,8 +157,8 @@
       "calendlyCookieBanner": true,
       "flowOpened": true,
       "flowSteps": [
-        "day: Tuesday, October 27 - Times available",
-        "time: 1:30pm",
+        "day: Monday, December 14 - Times available",
+        "time: 11:00 am",
         "next",
         "details form: full_name, email, question_0, g-recaptcha-response, ot-group-id-C0002, ot-group-id-C0003, ot-group-id-C0004, vendor-search-handler, checkbox, checkbox, checkbox, checkbox"
       ],
@@ -172,14 +172,778 @@
       "pass": true
     }
   ],
-  "popup": [],
+  "popup": [
+    {
+      "page": "home",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 360,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 390,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 768,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 1024,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 1280,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": false,
+      "popupProblem": {
+        "iframes": 1,
+        "ownText": "",
+        "frameUrl": "https://calendly.com/nicholas-finnemore/free-diagnostic?embed_domain=deepestrest.com&embed_type=PopupText",
+        "days": 0,
+        "text": ""
+      },
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": false
+    },
+    {
+      "page": "privacy",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 1440,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    },
+    {
+      "page": "404",
+      "width": 1920,
+      "askedFirst": true,
+      "popupOpened": true,
+      "popupClosed": true,
+      "skippedQuestionWhenRemembered": true,
+      "popupOpenedWhenRemembered": true,
+      "cspViolations": [],
+      "pageErrors": [],
+      "pass": true
+    }
+  ],
   "noJs": {
     "landsOnBookingPage": true,
     "explainsAndLinksToCalendly": true,
     "pass": true
   },
   "thirdParties": {
-    "checked": "2026-10-27T08:41:00.863Z",
+    "checked": "2026-12-12T11:09:02.255Z",
     "declined": {
       "hosts": [
         "accounts.google.com",
@@ -199,7 +963,7 @@
         {
           "name": "__cf_bm",
           "domain": ".calendly.com",
-          "seconds": 1769
+          "seconds": 1768
         },
         {
           "name": "_cfuvid",
@@ -209,17 +973,22 @@
         {
           "name": "OptanonAlertBoxClosed",
           "domain": ".calendly.com",
-          "seconds": 31535987
+          "seconds": 31535988
         },
         {
           "name": "OptanonConsent",
           "domain": ".calendly.com",
-          "seconds": 31535987
+          "seconds": 31535988
         },
         {
           "name": "m",
           "domain": "m.stripe.com",
-          "seconds": 34559995
+          "seconds": 34559997
+        },
+        {
+          "name": "_GRECAPTCHA",
+          "domain": "www.recaptcha.net",
+          "seconds": 15551983
         }
       ],
       "storage": [
@@ -272,7 +1041,6 @@
         "m.stripe.com",
         "m.stripe.network",
         "notifier-configs.airbrake.io",
-        "survey.survicate.com",
         "www.google-analytics.com",
         "www.googletagmanager.com",
         "www.gstatic.com",
@@ -282,7 +1050,7 @@
         {
           "name": "__cf_bm",
           "domain": ".calendly.com",
-          "seconds": 1779
+          "seconds": 1775
         },
         {
           "name": "_cfuvid",
@@ -302,7 +1070,12 @@
         {
           "name": "m",
           "domain": "m.stripe.com",
-          "seconds": 34559994
+          "seconds": 34559995
+        },
+        {
+          "name": "_GRECAPTCHA",
+          "domain": "www.recaptcha.net",
+          "seconds": 15551985
         }
       ],
       "storage": [
@@ -319,12 +1092,22 @@
         {
           "type": "local",
           "origin": "https://calendly.com",
+          "key": "ajs_user_id"
+        },
+        {
+          "type": "local",
+          "origin": "https://calendly.com",
           "key": "sprig.anon.env.vid.map"
         },
         {
           "type": "local",
           "origin": "https://calendly.com",
           "key": "userleap.ids"
+        },
+        {
+          "type": "session",
+          "origin": "https://calendly.com",
+          "key": "sprig.pendingCount"
         },
         {
           "type": "session",
@@ -353,11 +1136,12 @@
         }
       ],
       "bannerAccepted": true,
-      "detailsForm": true
+      "detailsForm": true,
+      "attempts": 1
     }
   },
   "bookingFlow": {
-    "checked": "2026-10-27T08:40:48.074Z",
+    "checked": "2026-12-12T11:08:50.232Z",
     "calendar": {
       "location": "Web conferencing details provided upon confirmation.",
       "description": "DeepRest mentoring with Nick Finnemore. Your first five sessions are free, as a diagnostic. Book one session at a time here."
@@ -367,5 +1151,26 @@
       "description": "DeepRest mentoring with Nick Finnemore. Your first five sessions are free, as a diagnostic. Book one session at a time here."
     }
   },
-  "calendarText": "POWERED BY\nCalendly\nNicholas Finnemore\nFree diagnostic session\n30 min\nWeb conferencing details provided upon confirmation.\n\nDeepRest mentoring with Nick Finnemore. Your first five sessions are free, as a diagnostic. Book one session at a time here.\n\nCookie settings\nPrivacy Policy\nSelect a Date & Time\nOctober 2026\nOctober is now displayed\nMon\tTue\tWed\tThu\tFri\tSat\tSun\n\t\t\t\n1\n\t\n2\n\t\n3\n\t\n4\n\n\n5\n\t\n6\n\t\n7\n\t\n8\n\t\n9\n\t\n10\n\t\n11\n\n\n12\n\t\n13\n\t\n14\n\t\n15\n\t\n16\n\t\n17\n\t\n18\n\n\n19\n\t\n20\n\t\n21\n\t\n22\n\t\n23\n\t\n24\n\t\n25\n\n\n26\n\t\n27\n\t\n28\n\t\n29\n\t\n30\n\t\n31\n\t\n\nTime zone\n\nUK, Ireland, Lisbon Time\n(8:40am)\nWe use cookies and similar technologies, including necessary cookies to provide our website, and optional cookies to improve and personalize your experience, to understand website interactions (including clicks, cursor movement and screen recordings), and for marketing. You may accept all, decline all optional cookies, or manage your optional cookies. To learn more, visit our privacy notice.\nCookie settings\nDecline all\nAccept all"
+  "calendarText": "POWERED BY\nCalendly\nNicholas Finnemore\nFree diagnostic session\n30 min\nWeb conferencing details provided upon confirmation.\n\nDeepRest mentoring with Nick Finnemore. Your first five sessions are free, as a diagnostic. Book one session at a time here.\n\nManage cookies\nSelect a Date & Time\nDecember 2026\nDecember is now displayed\nMon\tTue\tWed\tThu\tFri\tSat\tSun\n\t\n1\n\t\n2\n\t\n3\n\t\n4\n\t\n5\n\t\n6\n\n\n7\n\t\n8\n\t\n9\n\t\n10\n\t\n11\n\t\n12\n\t\n13\n\n\n14\n\t\n15\n\t\n16\n\t\n17\n\t\n18\n\t\n19\n\t\n20\n\n\n21\n\t\n22\n\t\n23\n\t\n24\n\t\n25\n\t\n26\n\t\n27\n\n\n28\n\t\n29\n\t\n30\n\t\n31\n\t\t\t\n\nTime zone\n\nUK, Ireland, Lisbon Time\n(11:08 am)\nWe use cookies and similar technologies, including necessary cookies to provide our website, and optional cookies to improve and personalize your experience, to understand website interactions (including clicks, cursor movement and screen recordings), and for marketing. You may accept all, decline all optional cookies, or manage your optional cookies. To learn more, visit our privacy notice.\nCookie settings\nDecline all\nAccept all",
+  "dnsMapped": [
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "api.airbrake.io",
+    "cdn.segment.io",
+    "api.segment.io",
+    "www.googletagmanager.com",
+    "www.google-analytics.com",
+    "region1.google-analytics.com",
+    "analytics.google.com",
+    "stats.g.doubleclick.net",
+    "js.appboycdn.com",
+    "sdk.iad-01.braze.com",
+    "sdk.fra-01.braze.eu",
+    "api.sprig.com",
+    "cdn.userleap.com",
+    "api.userleap.com",
+    "survey.survicate.com",
+    "respondent.survicate.com"
+  ],
+  "unresolvedHosts": []
 }

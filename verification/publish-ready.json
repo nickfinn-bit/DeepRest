@@ -1,8 +1,9 @@
 {
   "testedAt": "http://localhost:4173/",
   "live": false,
+  "writtenAt": "2026-12-12T13:24:39.370Z",
   "placeholders": 0,
-  "buildOutput": "Built 9 pages into ..\\..\\..\\AppData\\Local\\Temp\\deeprest-strict-ssJp7P\\dist/ for https://deepestrest.com/ with no placeholders.",
+  "buildOutput": "Design preview: 9 pages in ..\\..\\..\\AppData\\Local\\Temp\\deeprest-strict-imCfRM\\dist\\designs/\nBuilt 9 pages into ..\\..\\..\\AppData\\Local\\Temp\\deeprest-strict-imCfRM\\dist/ for https://deepestrest.com/ with no placeholders.",
   "strictBuildSucceeded": true,
   "pages": 9,
   "pagesStillShowingPlaceholders": [],

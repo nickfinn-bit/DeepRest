@@ -1,7 +1,7 @@
 {
-  "testedAt": "http://localhost:4173/",
-  "live": false,
-  "writtenAt": "2026-10-27T09:29:00.708Z",
+  "testedAt": "https://deepestrest.com/",
+  "live": true,
+  "writtenAt": "2026-12-12T11:47:33.061Z",
   "checker": "Nu HTML Checker 26.10.12 (0a70d65)",
   "results": [
     {
@@ -9,8 +9,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "17: Resource violates Content Security Policy (meta tag): external stylesheet “assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "19: Resource violates Content Security Policy (meta tag): external script “assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "22: Resource violates Content Security Policy (meta tag): external stylesheet “assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "24: Resource violates Content Security Policy (meta tag): external script “assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -19,8 +19,9 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “assets/js/site.js?v=95ae74c185” blocked by “script-src” directive.",
+        "56: Resource violates Content Security Policy (meta tag): image “assets/img/nick-finnemore-800.jpg” blocked by “img-src” directive."
       ],
       "info": []
     },
@@ -29,8 +30,9 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive.",
+        "50: Resource violates Content Security Policy (meta tag): image “../assets/img/nick-finnemore-800.jpg” blocked by “img-src” directive."
       ],
       "info": []
     },
@@ -39,8 +41,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -49,8 +51,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -59,8 +61,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -69,8 +71,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -79,8 +81,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },
@@ -89,8 +91,8 @@
       "errors": [],
       "warnings": [],
       "knownCspWarnings": [
-        "18: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=602afff4e0” blocked by “style-src” directive.",
-        "20: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
+        "23: Resource violates Content Security Policy (meta tag): external stylesheet “../assets/css/site.css?v=c02c000a21” blocked by “style-src” directive.",
+        "25: Resource violates Content Security Policy (meta tag): external script “../assets/js/site.js?v=95ae74c185” blocked by “script-src” directive."
       ],
       "info": []
     },

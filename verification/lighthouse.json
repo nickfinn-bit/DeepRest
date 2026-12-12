@@ -1,11 +1,981 @@
 {
   "testedAt": "https://deepestrest.com/",
   "live": true,
+  "writtenAt": "2026-12-12T12:11:33.468Z",
   "runsPerPage": 3,
   "results": [
     {
       "page": "home",
       "url": "https://deepestrest.com/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1335.155,
+        "lcp": 1419.155,
+        "tbt": 5,
+        "cls": 0,
+        "si": 1676.51003400138
+      },
+      "failingAudits": [
+        "performance: first-contentful-paint (0.92)",
+        "performance: largest-contentful-paint (0.99)",
+        "performance: speed-index (0.94)",
+        "performance: first-contentful-paint (0.98)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 1738,
+          "tbtMs": 23,
+          "benchmarkIndex": 2224,
+          "at": "2026-12-12T11:47:46.465Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 1383,
+          "tbtMs": 5,
+          "benchmarkIndex": 166,
+          "at": "2026-12-12T11:48:10.053Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 522,
+          "tbtMs": 16,
+          "benchmarkIndex": 170.5,
+          "at": "2026-12-12T11:48:33.436Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "home",
+      "url": "https://deepestrest.com/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 327.00100000000003,
+        "lcp": 382.00100000000003,
+        "tbt": 0,
+        "cls": 0,
+        "si": 744.8031756634409
+      },
+      "failingAudits": [
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 220,
+          "tbtMs": 0,
+          "benchmarkIndex": 173.5,
+          "at": "2026-12-12T11:48:51.985Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 106,
+          "tbtMs": 0,
+          "benchmarkIndex": 216.5,
+          "at": "2026-12-12T11:49:10.258Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 203,
+          "tbtMs": 0,
+          "benchmarkIndex": 191,
+          "at": "2026-12-12T11:49:31.184Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "url": "https://deepestrest.com/mentoring/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 866,
+        "lcp": 1080,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1465.1205452290883
+      },
+      "failingAudits": [
+        "performance: first-contentful-paint (0.99)",
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 932,
+          "tbtMs": 0,
+          "benchmarkIndex": 151.5,
+          "at": "2026-12-12T11:49:52.064Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 335,
+          "tbtMs": 0,
+          "benchmarkIndex": 171.5,
+          "at": "2026-12-12T11:50:12.542Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 698,
+          "tbtMs": 0,
+          "benchmarkIndex": 175,
+          "at": "2026-12-12T11:50:32.619Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "mentoring",
+      "url": "https://deepestrest.com/mentoring/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 414,
+        "lcp": 414,
+        "tbt": 0,
+        "cls": 0,
+        "si": 694.0186749957502
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 67,
+          "tbtMs": 0,
+          "benchmarkIndex": 811,
+          "at": "2026-12-12T11:50:54.482Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 419,
+          "tbtMs": 0,
+          "benchmarkIndex": 168,
+          "at": "2026-12-12T11:51:13.612Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 461,
+          "tbtMs": 0,
+          "benchmarkIndex": 186.5,
+          "at": "2026-12-12T11:51:36.471Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "url": "https://deepestrest.com/about/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 940.607,
+        "lcp": 1368.607,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1300.801913574517
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 362,
+          "tbtMs": 0,
+          "benchmarkIndex": 171.5,
+          "at": "2026-12-12T11:51:54.138Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 654,
+          "tbtMs": 0,
+          "benchmarkIndex": 175.5,
+          "at": "2026-12-12T11:52:12.686Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 382,
+          "tbtMs": 0,
+          "benchmarkIndex": 167.5,
+          "at": "2026-12-12T11:52:31.603Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "about",
+      "url": "https://deepestrest.com/about/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 231.65,
+        "lcp": 290.65,
+        "tbt": 0,
+        "cls": 0,
+        "si": 444.49325983319557
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 68,
+          "tbtMs": 0,
+          "benchmarkIndex": 845.5,
+          "at": "2026-12-12T11:52:54.257Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 95,
+          "tbtMs": 0,
+          "benchmarkIndex": 167,
+          "at": "2026-12-12T11:53:10.936Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 112,
+          "tbtMs": 0,
+          "benchmarkIndex": 161,
+          "at": "2026-12-12T11:53:31.733Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "url": "https://deepestrest.com/faq/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 833.451,
+        "lcp": 1053.451,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1200.3636080030442
+      },
+      "failingAudits": [
+        "performance: first-contentful-paint (0.92)",
+        "performance: largest-contentful-paint (0.99)",
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 295,
+          "tbtMs": 0,
+          "benchmarkIndex": 198.5,
+          "at": "2026-12-12T11:53:53.163Z"
+        },
+        {
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 1543,
+          "tbtMs": 12,
+          "benchmarkIndex": 233,
+          "at": "2026-12-12T11:54:10.982Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 794,
+          "tbtMs": 0,
+          "benchmarkIndex": 174,
+          "at": "2026-12-12T11:54:29.304Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "faq",
+      "url": "https://deepestrest.com/faq/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 242.353,
+        "lcp": 298.353,
+        "tbt": 0,
+        "cls": 0,
+        "si": 454.2168666663925
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 70,
+          "tbtMs": 0,
+          "benchmarkIndex": 766,
+          "at": "2026-12-12T11:54:49.859Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 74,
+          "tbtMs": 0,
+          "benchmarkIndex": 667,
+          "at": "2026-12-12T11:55:06.607Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 167,
+          "tbtMs": 0,
+          "benchmarkIndex": 165.5,
+          "at": "2026-12-12T11:55:23.098Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "url": "https://deepestrest.com/book/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1037.937,
+        "lcp": 1131.937,
+        "tbt": 5,
+        "cls": 0,
+        "si": 1334.5188759947898
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 318,
+          "tbtMs": 0,
+          "benchmarkIndex": 903.5,
+          "at": "2026-12-12T11:55:41.164Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 808,
+          "tbtMs": 5,
+          "benchmarkIndex": 173.5,
+          "at": "2026-12-12T11:55:58.705Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 851,
+          "tbtMs": 1,
+          "benchmarkIndex": 176,
+          "at": "2026-12-12T11:56:26.633Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "book",
+      "url": "https://deepestrest.com/book/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 296.985,
+        "lcp": 337.985,
+        "tbt": 0,
+        "cls": 0,
+        "si": 489.5352750033587
+      },
+      "failingAudits": [],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 196,
+          "tbtMs": 0,
+          "benchmarkIndex": 173,
+          "at": "2026-12-12T11:56:48.021Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 111,
+          "tbtMs": 0,
+          "benchmarkIndex": 293.5,
+          "at": "2026-12-12T11:57:06.731Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 350,
+          "tbtMs": 0,
+          "benchmarkIndex": 169,
+          "at": "2026-12-12T11:57:24.547Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "url": "https://deepestrest.com/contact/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 870,
+        "lcp": 1127,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1329.5715279902518
+      },
+      "failingAudits": [
+        "performance: first-contentful-paint (0.97)",
+        "performance: largest-contentful-paint (0.99)",
+        "performance: total-blocking-time (0.95)",
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 439,
+          "tbtMs": 0,
+          "benchmarkIndex": 164.5,
+          "at": "2026-12-12T11:57:49.166Z"
+        },
+        {
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 1637,
+          "tbtMs": 139,
+          "benchmarkIndex": 581.5,
+          "at": "2026-12-12T11:58:07.240Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 647,
+          "tbtMs": 0,
+          "benchmarkIndex": 176.5,
+          "at": "2026-12-12T11:58:26.157Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "contact",
+      "url": "https://deepestrest.com/contact/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 275.80999999999995,
+        "lcp": 333.80999999999995,
+        "tbt": 0,
+        "cls": 0,
+        "si": 531.2100333403249
+      },
+      "failingAudits": [
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 390,
+          "tbtMs": 0,
+          "benchmarkIndex": 171.5,
+          "at": "2026-12-12T11:58:44.966Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 73,
+          "tbtMs": 0,
+          "benchmarkIndex": 199,
+          "at": "2026-12-12T11:59:03.775Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 293,
+          "tbtMs": 0,
+          "benchmarkIndex": 174.5,
+          "at": "2026-12-12T11:59:22.271Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "url": "https://deepestrest.com/privacy/",
+      "formFactor": "mobile",
+      "runs": 3,
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 2124.1440000000002,
+        "lcp": 2182.1440000000002,
+        "tbt": 8,
+        "cls": 0,
+        "si": 2219.3104440087736
+      },
+      "failingAudits": [
+        "performance: first-contentful-paint (0.96)",
+        "performance: speed-index (0.99)",
+        "performance: first-contentful-paint (0.78)",
+        "performance: largest-contentful-paint (0.94)",
+        "performance: speed-index (0.96)",
+        "performance: first-contentful-paint (0.8)",
+        "performance: largest-contentful-paint (0.95)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 1290,
+          "tbtMs": 0,
+          "benchmarkIndex": 612.5,
+          "at": "2026-12-12T11:59:39.173Z"
+        },
+        {
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 3137,
+          "tbtMs": 24,
+          "benchmarkIndex": 168.5,
+          "at": "2026-12-12T12:00:06.086Z"
+        },
+        {
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 2861,
+          "tbtMs": 8,
+          "benchmarkIndex": 186,
+          "at": "2026-12-12T12:00:28.697Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "privacy",
+      "url": "https://deepestrest.com/privacy/",
+      "formFactor": "desktop",
+      "runs": 3,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lowest": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 408.646,
+        "lcp": 419.646,
+        "tbt": 0,
+        "cls": 0,
+        "si": 722.0429916622111
+      },
+      "failingAudits": [
+        "performance: speed-index (0.99)"
+      ],
+      "warnings": [],
+      "lighthouseVersion": "13.5.0",
+      "eachRun": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 360,
+          "tbtMs": 0,
+          "benchmarkIndex": 307,
+          "at": "2026-12-12T12:00:52.341Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 416,
+          "tbtMs": 0,
+          "benchmarkIndex": 174,
+          "at": "2026-12-12T12:01:13.726Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 457,
+          "tbtMs": 0,
+          "benchmarkIndex": 175,
+          "at": "2026-12-12T12:01:38.919Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "cookies",
+      "url": "https://deepestrest.com/cookies/",
       "formFactor": "mobile",
       "runs": 3,
       "median": {
@@ -21,20 +991,18 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 1448.4270000000001,
-        "lcp": 1509.4270000000001,
-        "tbt": 1,
+        "fcp": 1538.536,
+        "lcp": 1568.536,
+        "tbt": 9,
         "cls": 0,
-        "si": 2338.6591945239556
+        "si": 2062.1220431033325
       },
       "failingAudits": [
-        "performance: first-contentful-paint (0.99)",
+        "performance: first-contentful-paint (0.95)",
+        "performance: largest-contentful-paint (0.99)",
         "performance: speed-index (0.99)",
-        "performance: first-contentful-paint (0.96)",
-        "performance: speed-index (0.98)",
-        "performance: first-contentful-paint (0.87)",
-        "performance: largest-contentful-paint (0.98)",
-        "performance: total-blocking-time (0.97)",
+        "performance: first-contentful-paint (0.82)",
+        "performance: largest-contentful-paint (0.96)",
         "performance: speed-index (0.95)"
       ],
       "warnings": [],
@@ -42,27 +1010,15 @@
       "eachRun": [
         {
           "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1006,
-          "tbtMs": 26,
-          "benchmarkIndex": 689,
-          "at": "2026-10-23T09:43:34.899Z"
-        },
-        {
-          "scores": {
             "performance": 99,
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 1674,
-          "tbtMs": 1,
-          "benchmarkIndex": 166.5,
-          "at": "2026-10-23T09:44:09.843Z"
+          "mainThreadMs": 1767,
+          "tbtMs": 9,
+          "benchmarkIndex": 170,
+          "at": "2026-12-12T12:02:00.703Z"
         },
         {
           "scores": {
@@ -71,17 +1027,29 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 2450,
-          "tbtMs": 124,
-          "benchmarkIndex": 178.5,
-          "at": "2026-10-23T09:44:41.237Z"
+          "mainThreadMs": 2473,
+          "tbtMs": 27,
+          "benchmarkIndex": 171,
+          "at": "2026-12-12T12:02:20.544Z"
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "mainThreadMs": 600,
+          "tbtMs": 15,
+          "benchmarkIndex": 824.5,
+          "at": "2026-12-12T12:02:41.709Z"
         }
       ],
       "pass": true
     },
     {
-      "page": "home",
-      "url": "https://deepestrest.com/",
+      "page": "cookies",
+      "url": "https://deepestrest.com/cookies/",
       "formFactor": "desktop",
       "runs": 3,
       "median": {
@@ -97,15 +1065,14 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 504.144,
-        "lcp": 517.144,
+        "fcp": 490,
+        "lcp": 496,
         "tbt": 0,
         "cls": 0,
-        "si": 1122.311250001508
+        "si": 842.0325464555201
       },
       "failingAudits": [
-        "performance: speed-index (0.97)",
-        "performance: speed-index (0.95)"
+        "performance: speed-index (0.99)"
       ],
       "warnings": [],
       "lighthouseVersion": "13.5.0",
@@ -117,10 +1084,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 469,
+          "mainThreadMs": 418,
           "tbtMs": 0,
-          "benchmarkIndex": 163.5,
-          "at": "2026-10-23T09:45:12.668Z"
+          "benchmarkIndex": 170,
+          "at": "2026-12-12T12:03:08.731Z"
         },
         {
           "scores": {
@@ -129,139 +1096,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 621,
-          "tbtMs": 0,
-          "benchmarkIndex": 168,
-          "at": "2026-10-23T09:45:43.132Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 430,
-          "tbtMs": 0,
-          "benchmarkIndex": 165,
-          "at": "2026-10-23T09:46:13.840Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "mentoring",
-      "url": "https://deepestrest.com/mentoring/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 98,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 1009.983,
-        "lcp": 1133.983,
-        "tbt": 0,
-        "cls": 0,
-        "si": 1628.1500216391994
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.99)",
-        "performance: first-contentful-paint (0.91)",
-        "performance: largest-contentful-paint (0.98)",
-        "performance: speed-index (0.98)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 753,
-          "tbtMs": 0,
-          "benchmarkIndex": 795.5,
-          "at": "2026-10-23T09:46:48.741Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 871,
+          "mainThreadMs": 601,
           "tbtMs": 0,
           "benchmarkIndex": 169.5,
-          "at": "2026-10-23T09:47:17.643Z"
-        },
-        {
-          "scores": {
-            "performance": 98,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1846,
-          "tbtMs": 30,
-          "benchmarkIndex": 165.5,
-          "at": "2026-10-23T09:47:43.281Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "mentoring",
-      "url": "https://deepestrest.com/mentoring/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 331.241,
-        "lcp": 344.241,
-        "tbt": 0,
-        "cls": 0,
-        "si": 811.4400333353897
-      },
-      "failingAudits": [
-        "performance: speed-index (0.99)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 250,
-          "tbtMs": 0,
-          "benchmarkIndex": 186,
-          "at": "2026-10-23T09:48:09.919Z"
+          "at": "2026-12-12T12:03:27.959Z"
         },
         {
           "scores": {
@@ -270,751 +1108,45 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 275,
-          "tbtMs": 0,
-          "benchmarkIndex": 177,
-          "at": "2026-10-23T09:48:33.099Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 100,
-          "tbtMs": 0,
-          "benchmarkIndex": 765,
-          "at": "2026-10-23T09:48:58.974Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "about",
-      "url": "https://deepestrest.com/about/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 99,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 889.707,
-        "lcp": 1158.7069999999999,
-        "tbt": 54,
-        "cls": 0,
-        "si": 1530.6310500025031
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.95)",
-        "performance: largest-contentful-paint (0.99)",
-        "performance: speed-index (0.99)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 378,
-          "tbtMs": 54,
-          "benchmarkIndex": 2510.5,
-          "at": "2026-10-23T10:21:35.545Z"
-        },
-        {
-          "scores": {
-            "performance": 99,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1943,
-          "tbtMs": 3,
-          "benchmarkIndex": 170.5,
-          "at": "2026-10-23T10:21:59.007Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 521,
-          "tbtMs": 0,
-          "benchmarkIndex": 773,
-          "at": "2026-10-23T10:22:24.443Z"
-        }
-      ],
-      "failedAttempt": {
-        "median": {
-          "performance": 100,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "lowest": {
-          "performance": 88,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "eachRun": [
-          {
-            "scores": {
-              "performance": 100,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 667,
-            "tbtMs": 0,
-            "benchmarkIndex": 164.5,
-            "at": "2026-10-23T09:49:23.122Z"
-          },
-          {
-            "scores": {
-              "performance": 88,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 2461,
-            "tbtMs": 457,
-            "benchmarkIndex": 173,
-            "at": "2026-10-23T09:49:53.615Z"
-          },
-          {
-            "scores": {
-              "performance": 100,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 925,
-            "tbtMs": 0,
-            "benchmarkIndex": 165.5,
-            "at": "2026-10-23T09:50:26.564Z"
-          }
-        ]
-      },
-      "pass": true
-    },
-    {
-      "page": "about",
-      "url": "https://deepestrest.com/about/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 378.727,
-        "lcp": 421.727,
-        "tbt": 0,
-        "cls": 0,
-        "si": 800.0705416663925
-      },
-      "failingAudits": [
-        "performance: speed-index (0.98)",
-        "performance: speed-index (0.99)",
-        "performance: speed-index (0.97)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 385,
-          "tbtMs": 0,
-          "benchmarkIndex": 164.5,
-          "at": "2026-10-23T09:50:57.180Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 104,
-          "tbtMs": 0,
-          "benchmarkIndex": 828.5,
-          "at": "2026-10-23T09:51:28.753Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 381,
-          "tbtMs": 0,
-          "benchmarkIndex": 168,
-          "at": "2026-10-23T09:51:57.320Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "faq",
-      "url": "https://deepestrest.com/faq/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 98,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 1485.357,
-        "lcp": 1534.357,
-        "tbt": 0,
-        "cls": 0,
-        "si": 2313.694130004572
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.96)",
-        "performance: speed-index (0.99)",
-        "performance: first-contentful-paint (0.99)",
-        "performance: first-contentful-paint (0.97)",
-        "performance: largest-contentful-paint (0.99)",
-        "performance: total-blocking-time (0.97)",
-        "performance: speed-index (0.98)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1701,
-          "tbtMs": 0,
-          "benchmarkIndex": 173,
-          "at": "2026-10-23T09:52:27.369Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1019,
-          "tbtMs": 18,
-          "benchmarkIndex": 228.5,
-          "at": "2026-10-23T09:52:58.361Z"
-        },
-        {
-          "scores": {
-            "performance": 98,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1690,
-          "tbtMs": 123,
-          "benchmarkIndex": 163,
-          "at": "2026-10-23T09:53:29.023Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "faq",
-      "url": "https://deepestrest.com/faq/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 378.844,
-        "lcp": 389.844,
-        "tbt": 0,
-        "cls": 0,
-        "si": 811.6803916610459
-      },
-      "failingAudits": [
-        "performance: speed-index (0.98)",
-        "performance: speed-index (0.99)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 413,
-          "tbtMs": 0,
-          "benchmarkIndex": 178,
-          "at": "2026-10-23T10:22:46.095Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 332,
-          "tbtMs": 0,
-          "benchmarkIndex": 176,
-          "at": "2026-10-23T10:23:10.298Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 365,
-          "tbtMs": 0,
-          "benchmarkIndex": 193.5,
-          "at": "2026-10-23T10:23:33.791Z"
-        }
-      ],
-      "failedAttempt": {
-        "median": {
-          "performance": 100,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "lowest": {
-          "performance": 93,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100
-        },
-        "eachRun": [
-          {
-            "scores": {
-              "performance": 93,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 1057,
-            "tbtMs": 190,
-            "benchmarkIndex": 135.5,
-            "at": "2026-10-23T09:53:59.330Z"
-          },
-          {
-            "scores": {
-              "performance": 100,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 239,
-            "tbtMs": 0,
-            "benchmarkIndex": 167,
-            "at": "2026-10-23T09:54:32.988Z"
-          },
-          {
-            "scores": {
-              "performance": 100,
-              "accessibility": 100,
-              "best-practices": 100,
-              "seo": 100
-            },
-            "mainThreadMs": 383,
-            "tbtMs": 0,
-            "benchmarkIndex": 175,
-            "at": "2026-10-23T09:55:02.650Z"
-          }
-        ]
-      },
-      "pass": true
-    },
-    {
-      "page": "book",
-      "url": "https://deepestrest.com/book/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 99,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 886.527,
-        "lcp": 1070.527,
-        "tbt": 0,
-        "cls": 0,
-        "si": 1694.7930280002233
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.96)",
-        "performance: total-blocking-time (0.99)",
-        "performance: speed-index (0.97)",
-        "performance: first-contentful-paint (0.98)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 99,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1844,
-          "tbtMs": 88,
-          "benchmarkIndex": 189.5,
-          "at": "2026-10-23T09:55:31.488Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 361,
-          "tbtMs": 0,
-          "benchmarkIndex": 808.5,
-          "at": "2026-10-23T09:56:00.060Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1255,
-          "tbtMs": 22,
-          "benchmarkIndex": 179.5,
-          "at": "2026-10-23T09:56:26.112Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "book",
-      "url": "https://deepestrest.com/book/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 431.89099999999996,
-        "lcp": 445.89099999999996,
-        "tbt": 0,
-        "cls": 0,
-        "si": 958.1737333279867
-      },
-      "failingAudits": [
-        "performance: speed-index (0.99)",
-        "performance: speed-index (0.98)",
-        "performance: speed-index (0.95)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 356,
-          "tbtMs": 0,
-          "benchmarkIndex": 165.5,
-          "at": "2026-10-23T09:56:52.601Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 469,
-          "tbtMs": 0,
-          "benchmarkIndex": 182.5,
-          "at": "2026-10-23T09:57:22.341Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 668,
-          "tbtMs": 0,
-          "benchmarkIndex": 166,
-          "at": "2026-10-23T09:57:50.236Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "contact",
-      "url": "https://deepestrest.com/contact/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 1382.893,
-        "lcp": 1431.893,
-        "tbt": 0,
-        "cls": 0,
-        "si": 2175.024958014142
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.99)",
-        "performance: speed-index (0.98)",
-        "performance: first-contentful-paint (0.97)",
-        "performance: speed-index (0.99)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 863,
-          "tbtMs": 0,
-          "benchmarkIndex": 1093.5,
-          "at": "2026-10-23T09:58:21.361Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1495,
-          "tbtMs": 0,
-          "benchmarkIndex": 169.5,
-          "at": "2026-10-23T09:58:46.040Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 997,
-          "tbtMs": 0,
-          "benchmarkIndex": 172,
-          "at": "2026-10-23T09:59:14.066Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "contact",
-      "url": "https://deepestrest.com/contact/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 369.699,
-        "lcp": 369.699,
-        "tbt": 0,
-        "cls": 0,
-        "si": 923.3479000052095
-      },
-      "failingAudits": [
-        "performance: speed-index (0.99)",
-        "performance: speed-index (0.98)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 355,
-          "tbtMs": 0,
-          "benchmarkIndex": 161,
-          "at": "2026-10-23T09:59:43.244Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 383,
+          "mainThreadMs": 294,
           "tbtMs": 0,
           "benchmarkIndex": 172.5,
-          "at": "2026-10-23T10:00:11.944Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 232,
-          "tbtMs": 0,
-          "benchmarkIndex": 163.5,
-          "at": "2026-10-23T10:00:40.078Z"
+          "at": "2026-12-12T12:03:47.878Z"
         }
       ],
       "pass": true
     },
     {
-      "page": "privacy",
-      "url": "https://deepestrest.com/privacy/",
+      "page": "404",
+      "url": "https://deepestrest.com/404.html",
       "formFactor": "mobile",
       "runs": 3,
       "median": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "lowest": {
-        "performance": 96,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcp": 1546.751,
-        "lcp": 1605.751,
-        "tbt": 10,
+        "fcp": 886,
+        "lcp": 1132,
+        "tbt": 17,
         "cls": 0,
-        "si": 2410.459543995881
+        "si": 1296.645495992303
       },
       "failingAudits": [
         "performance: first-contentful-paint (0.99)",
-        "performance: speed-index (0.99)",
-        "performance: first-contentful-paint (0.95)",
-        "performance: largest-contentful-paint (0.99)",
-        "performance: speed-index (0.98)",
-        "performance: first-contentful-paint (0.81)",
-        "performance: largest-contentful-paint (0.95)",
-        "performance: speed-index (0.95)"
+        "performance: speed-index (0.92)"
       ],
       "warnings": [],
       "lighthouseVersion": "13.5.0",
       "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 916,
-          "tbtMs": 0,
-          "benchmarkIndex": 693,
-          "at": "2026-10-23T10:01:13.988Z"
-        },
         {
           "scores": {
             "performance": 99,
@@ -1022,211 +1154,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 1540,
-          "tbtMs": 10,
-          "benchmarkIndex": 172,
-          "at": "2026-10-23T10:01:42.854Z"
-        },
-        {
-          "scores": {
-            "performance": 96,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 2968,
-          "tbtMs": 7,
-          "benchmarkIndex": 165,
-          "at": "2026-10-23T10:02:13.852Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "privacy",
-      "url": "https://deepestrest.com/privacy/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 476.087,
-        "lcp": 480.087,
-        "tbt": 0,
-        "cls": 0,
-        "si": 1025.987323460177
-      },
-      "failingAudits": [
-        "performance: speed-index (0.98)",
-        "performance: speed-index (0.97)",
-        "performance: speed-index (0.96)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 488,
+          "mainThreadMs": 382,
           "tbtMs": 0,
-          "benchmarkIndex": 177,
-          "at": "2026-10-23T10:02:43.446Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 628,
-          "tbtMs": 0,
-          "benchmarkIndex": 162,
-          "at": "2026-10-23T10:03:13.486Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 591,
-          "tbtMs": 0,
-          "benchmarkIndex": 177.5,
-          "at": "2026-10-23T10:03:43.568Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "cookies",
-      "url": "https://deepestrest.com/cookies/",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 1202.699,
-        "lcp": 1218.699,
-        "tbt": 0,
-        "cls": 0,
-        "si": 1768.8347166772814
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.96)",
-        "performance: speed-index (0.99)",
-        "performance: first-contentful-paint (0.99)",
-        "performance: first-contentful-paint (0.97)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1785,
-          "tbtMs": 0,
-          "benchmarkIndex": 178.5,
-          "at": "2026-10-23T10:04:12.644Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1140,
-          "tbtMs": 0,
-          "benchmarkIndex": 175.5,
-          "at": "2026-10-23T10:04:39.158Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1610,
-          "tbtMs": 8,
-          "benchmarkIndex": 166,
-          "at": "2026-10-23T10:05:04.247Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "cookies",
-      "url": "https://deepestrest.com/cookies/",
-      "formFactor": "desktop",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 401.616,
-        "lcp": 406.616,
-        "tbt": 0,
-        "cls": 0,
-        "si": 860.963911910897
-      },
-      "failingAudits": [
-        "performance: speed-index (0.99)",
-        "performance: speed-index (0.97)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 406,
-          "tbtMs": 0,
-          "benchmarkIndex": 168.5,
-          "at": "2026-10-23T10:05:30.573Z"
+          "benchmarkIndex": 180,
+          "at": "2026-12-12T12:04:07.139Z"
         },
         {
           "scores": {
@@ -1236,9 +1167,9 @@
             "seo": 100
           },
           "mainThreadMs": 436,
-          "tbtMs": 0,
-          "benchmarkIndex": 165,
-          "at": "2026-10-23T10:05:57.287Z"
+          "tbtMs": 17,
+          "benchmarkIndex": 170,
+          "at": "2026-12-12T12:04:27.245Z"
         },
         {
           "scores": {
@@ -1247,80 +1178,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 538,
+          "mainThreadMs": 243,
           "tbtMs": 0,
-          "benchmarkIndex": 172.5,
-          "at": "2026-10-23T10:06:23.109Z"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "page": "404",
-      "url": "https://deepestrest.com/404.html",
-      "formFactor": "mobile",
-      "runs": 3,
-      "median": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "lowest": {
-        "performance": 100,
-        "accessibility": 100,
-        "best-practices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "fcp": 1026.828,
-        "lcp": 1124.828,
-        "tbt": 0,
-        "cls": 0,
-        "si": 1738.1325104256227
-      },
-      "failingAudits": [
-        "performance: first-contentful-paint (0.97)",
-        "performance: speed-index (0.98)"
-      ],
-      "warnings": [],
-      "lighthouseVersion": "13.5.0",
-      "eachRun": [
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 1367,
-          "tbtMs": 26,
-          "benchmarkIndex": 2479.5,
-          "at": "2026-10-23T10:06:47.252Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 806,
-          "tbtMs": 0,
-          "benchmarkIndex": 167.5,
-          "at": "2026-10-23T10:07:14.211Z"
-        },
-        {
-          "scores": {
-            "performance": 100,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100
-          },
-          "mainThreadMs": 354,
-          "tbtMs": 0,
-          "benchmarkIndex": 747.5,
-          "at": "2026-10-23T10:07:36.417Z"
+          "benchmarkIndex": 883,
+          "at": "2026-12-12T12:04:44.870Z"
         }
       ],
       "pass": true
@@ -1343,11 +1204,11 @@
         "seo": 100
       },
       "metrics": {
-        "fcp": 317.133,
-        "lcp": 330.133,
+        "fcp": 221.185,
+        "lcp": 283.185,
         "tbt": 0,
         "cls": 0,
-        "si": 707.0600749976694
+        "si": 439.2063916691343
       },
       "failingAudits": [],
       "warnings": [],
@@ -1360,10 +1221,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 109,
+          "mainThreadMs": 101,
           "tbtMs": 0,
-          "benchmarkIndex": 753.5,
-          "at": "2026-10-23T10:07:57.864Z"
+          "benchmarkIndex": 173.5,
+          "at": "2026-12-12T12:05:02.001Z"
         },
         {
           "scores": {
@@ -1372,10 +1233,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 237,
+          "mainThreadMs": 70,
           "tbtMs": 0,
-          "benchmarkIndex": 167,
-          "at": "2026-10-23T10:08:18.961Z"
+          "benchmarkIndex": 169.5,
+          "at": "2026-12-12T12:05:22.849Z"
         },
         {
           "scores": {
@@ -1384,10 +1245,10 @@
             "best-practices": 100,
             "seo": 100
           },
-          "mainThreadMs": 105,
+          "mainThreadMs": 84,
           "tbtMs": 0,
-          "benchmarkIndex": 813,
-          "at": "2026-10-23T10:08:42.514Z"
+          "benchmarkIndex": 164.5,
+          "at": "2026-12-12T12:05:40.607Z"
         }
       ],
       "pass": true
@@ -1399,73 +1260,74 @@
       "formFactor": "mobile",
       "runs": 3,
       "median": {
-        "performance": 99,
+        "performance": 90,
         "accessibility": 100,
         "best-practices": 77,
         "seo": 100
       },
       "lowest": {
-        "performance": 85,
+        "performance": 81,
         "accessibility": 100,
         "best-practices": 77,
         "seo": 100
       },
       "metrics": {
-        "fcp": 1561.2583191375734,
-        "lcp": 1859.6921382751466,
-        "tbt": 87.45508086242671,
+        "fcp": 2196.6393191375732,
+        "lcp": 3262.3241382751467,
+        "tbt": 0,
         "cls": 0,
-        "si": 2056.9351877471518
+        "si": 3122.206151316547
       },
       "failingAudits": [
         "performance: first-contentful-paint (0.95)",
-        "performance: largest-contentful-paint (0.98)",
-        "performance: total-blocking-time (0.99)",
-        "performance: speed-index (0.99)",
+        "performance: largest-contentful-paint (0.97)",
+        "performance: total-blocking-time (0.98)",
+        "performance: speed-index (0.48)",
         "best-practices: third-party-cookies (0)",
         "best-practices: inspector-issues (0)",
-        "performance: first-contentful-paint (0.7)",
-        "performance: largest-contentful-paint (0.75)",
-        "performance: total-blocking-time (0.85)",
-        "performance: speed-index (0.9)",
-        "performance: largest-contentful-paint (0.99)"
+        "performance: first-contentful-paint (0.85)",
+        "performance: largest-contentful-paint (0.49)",
+        "performance: speed-index (0.56)",
+        "performance: first-contentful-paint (0.78)",
+        "performance: largest-contentful-paint (0.71)",
+        "performance: speed-index (0.93)"
       ],
       "eachRun": [
         {
           "scores": {
-            "performance": 99,
+            "performance": 93,
             "accessibility": 100,
             "best-practices": 77,
             "seo": 100
           },
-          "mainThreadMs": 3856,
-          "tbtMs": 87,
-          "benchmarkIndex": 182,
-          "at": "2026-10-23T10:09:05.395Z"
+          "mainThreadMs": 2481,
+          "tbtMs": 95,
+          "benchmarkIndex": 167.5,
+          "at": "2026-12-12T12:05:59.585Z"
         },
         {
           "scores": {
-            "performance": 85,
+            "performance": 81,
             "accessibility": 100,
             "best-practices": 77,
             "seo": 100
           },
-          "mainThreadMs": 5412,
-          "tbtMs": 244,
-          "benchmarkIndex": 170.5,
-          "at": "2026-10-23T10:10:14.935Z"
-        },
-        {
-          "scores": {
-            "performance": 99,
-            "accessibility": 100,
-            "best-practices": 77,
-            "seo": 100
-          },
-          "mainThreadMs": 3250,
+          "mainThreadMs": 959,
           "tbtMs": 0,
-          "benchmarkIndex": 173,
-          "at": "2026-10-23T10:11:28.429Z"
+          "benchmarkIndex": 444.5,
+          "at": "2026-12-12T12:06:58.935Z"
+        },
+        {
+          "scores": {
+            "performance": 90,
+            "accessibility": 100,
+            "best-practices": 77,
+            "seo": 100
+          },
+          "mainThreadMs": 1607,
+          "tbtMs": 0,
+          "benchmarkIndex": 861.5,
+          "at": "2026-12-12T12:07:42.917Z"
         }
       ]
     },
@@ -1480,37 +1342,37 @@
         "seo": 100
       },
       "lowest": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 77,
         "seo": 100
       },
       "metrics": {
-        "fcp": 475.67006913757325,
-        "lcp": 597.2351382751465,
-        "tbt": 4,
+        "fcp": 235.6319,
+        "lcp": 251.6319,
+        "tbt": 0,
         "cls": 0,
-        "si": 744.4685830285247
+        "si": 352.25012858910424
       },
       "failingAudits": [
+        "performance: largest-contentful-paint (0.95)",
         "performance: speed-index (0.99)",
         "best-practices: third-party-cookies (0)",
         "best-practices: inspector-issues (0)",
-        "performance: largest-contentful-paint (0.99)",
-        "performance: speed-index (0.98)"
+        "performance: largest-contentful-paint (0.99)"
       ],
       "eachRun": [
         {
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 100,
             "best-practices": 77,
             "seo": 100
           },
-          "mainThreadMs": 1086,
+          "mainThreadMs": 538,
           "tbtMs": 0,
-          "benchmarkIndex": 132.5,
-          "at": "2026-10-23T10:12:41.710Z"
+          "benchmarkIndex": 516,
+          "at": "2026-12-12T12:08:44.548Z"
         },
         {
           "scores": {
@@ -1519,10 +1381,10 @@
             "best-practices": 77,
             "seo": 100
           },
-          "mainThreadMs": 1144,
-          "tbtMs": 4,
-          "benchmarkIndex": 175.5,
-          "at": "2026-10-23T10:13:54.525Z"
+          "mainThreadMs": 370,
+          "tbtMs": 0,
+          "benchmarkIndex": 173,
+          "at": "2026-12-12T12:09:35.691Z"
         },
         {
           "scores": {
@@ -1531,10 +1393,10 @@
             "best-practices": 77,
             "seo": 100
           },
-          "mainThreadMs": 1002,
+          "mainThreadMs": 676,
           "tbtMs": 0,
-          "benchmarkIndex": 165,
-          "at": "2026-10-23T10:15:09.188Z"
+          "benchmarkIndex": 737,
+          "at": "2026-12-12T12:10:29.285Z"
         }
       ]
     }

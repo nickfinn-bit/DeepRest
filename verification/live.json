@@ -1,27 +1,27 @@
 {
   "testedAt": "http://localhost:4173/",
   "live": false,
-  "writtenAt": "2026-10-27T09:54:54.945Z",
+  "writtenAt": "2026-12-12T11:04:44.555Z",
   "site": "https://deepestrest.com/",
   "checks": [
     {
       "name": "deepestrest.com A records are GitHub Pages'",
       "ok": true,
       "detail": [
-        "185.199.111.153",
         "185.199.110.153",
+        "185.199.109.153",
         "185.199.108.153",
-        "185.199.109.153"
+        "185.199.111.153"
       ]
     },
     {
       "name": "deepestrest.com AAAA records are GitHub Pages'",
       "ok": true,
       "detail": [
-        "2606:50c0:8002::153",
-        "2606:50c0:8001::153",
         "2606:50c0:8000::153",
-        "2606:50c0:8003::153"
+        "2606:50c0:8002::153",
+        "2606:50c0:8003::153",
+        "2606:50c0:8001::153"
       ]
     },
     {
@@ -221,7 +221,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 13700,
+      "bytes": 6459,
       "pass": true
     },
     {
@@ -230,7 +230,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 11031,
+      "bytes": 6225,
       "pass": true
     },
     {
@@ -239,7 +239,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 10062,
+      "bytes": 6381,
       "pass": true
     },
     {
@@ -248,7 +248,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 13890,
+      "bytes": 8118,
       "pass": true
     },
     {
@@ -257,7 +257,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 12224,
+      "bytes": 8495,
       "pass": true
     },
     {
@@ -266,7 +266,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 10536,
+      "bytes": 5952,
       "pass": true
     },
     {
@@ -275,7 +275,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 30029,
+      "bytes": 26788,
       "pass": true
     },
     {
@@ -284,7 +284,7 @@
       "status": 200,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 18818,
+      "bytes": 16850,
       "pass": true
     },
     {
@@ -293,7 +293,7 @@
       "status": 404,
       "server": "GitHub.com",
       "sameAsBuild": true,
-      "bytes": 8351,
+      "bytes": 5279,
       "pass": true
     }
   ],
