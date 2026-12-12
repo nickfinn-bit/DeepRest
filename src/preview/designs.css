@@ -1,0 +1,770 @@
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/albert-sans-normal-400.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/albert-sans-normal-500.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/anton-normal-400.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/lora-italic-400.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/lora-normal-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/nunito-sans-normal-800.woff2") format("woff2"); }
+@font-face { font-family: "Questrial"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/questrial-normal-400.woff2") format("woff2"); }
+@font-face { font-family: "Roboto Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/roboto-condensed-normal-700.woff2") format("woff2"); }
+/* Four design variants of DeepRest, each after one New York therapist's site, laid over the
+   built site's own markup. Chosen by data-design on <html> (designs.js). Preview only. */
+
+/* ------------------------------------------------------------------ */
+/* Shared: the name split into two words (designs.js wraps them).      */
+/* ------------------------------------------------------------------ */
+.dn-w { display: inline; }
+
+/* ================================================================== */
+/* 1. PEREL: parchment and blush, a light serif over Albert Sans,      */
+/*    a floating white header, pill buttons, the portrait cut by an    */
+/*    arc, centred story column.                                       */
+/* ================================================================== */
+html[data-design="perel"] {
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+  --ink: #1f1e1d;
+  --ink-soft: #3d3a36;
+  --muted: #6d665d;
+  --paper: #f4efe8;
+  --line: #e0d5c6;
+}
+
+html[data-design="perel"] .site-header {
+  --night: transparent;
+  --on-night: #1f1e1d;
+  --on-night-line: #e6ddd0;
+  padding: 0.75rem var(--gutter) 0;
+}
+
+html[data-design="perel"] body:has(.portrait-band) .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+html[data-design="perel"] .header-bar {
+  max-width: 76rem;
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(31, 30, 29, 0.12);
+}
+
+html[data-design="perel"] .brand {
+  font-size: clamp(1.6rem, 1.4rem + 0.6vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+html[data-design="perel"] .site-nav a { font-size: 0.95rem; font-weight: 500; }
+html[data-design="perel"] .site-nav a:hover { color: #000; }
+
+html[data-design="perel"] .btn,
+html[data-design="perel"] .btn-book {
+  border-radius: 100px;
+  border-color: #1f1e1d;
+  background: #1f1e1d;
+  color: #fffbf4;
+  padding-inline: 1.6rem;
+}
+
+html[data-design="perel"] .btn-book {
+  border-color: #d8cfc2;
+  background: #fff;
+  color: #1f1e1d;
+}
+
+html[data-design="perel"] .btn-secondary { background: #fff; color: #1f1e1d; }
+
+/* Home: the portrait centred on its dark ground, ending in a wide convex arc; the name and a
+   short story column below it on parchment, as "Meet Esther". */
+html[data-design="perel"] .portrait-band {
+  overflow: visible;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-design="perel"] .portrait-band-grid {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+
+html[data-design="perel"] .portrait-band-photo {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 6.5rem;
+  border-radius: 0 0 50% 50% / 0 0 5rem 5rem;
+  background: radial-gradient(ellipse at 50% 45%, #2a211b 0%, #0d0a08 62%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  overflow: hidden;
+}
+
+html[data-design="perel"] .portrait-band-photo img {
+  width: min(26rem, 80vw);
+  height: auto;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse 50% 55% at 50% 45%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 55% at 50% 45%, #000 60%, transparent 100%);
+}
+
+html[data-design="perel"] .portrait-band-copy {
+  max-width: 37rem;
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 1rem;
+  text-align: left;
+}
+
+html[data-design="perel"] .portrait-band h1 {
+  color: var(--ink);
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.5rem);
+  font-weight: 350;
+}
+
+html[data-design="perel"] .portrait-band-lead {
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+html[data-design="perel"] .portrait-band-lead .lead-line { display: inline; }
+
+/* Rows: one centred column; each section a soft band in Perel's cream, blush or sage. */
+html[data-design="perel"] .rows { max-width: 40rem; }
+
+html[data-design="perel"] .row {
+  display: block;
+  border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--band, transparent);
+  clip-path: inset(0 -100vmax);
+  background: var(--band, transparent);
+}
+
+html[data-design="perel"] .rows > .row:nth-child(3n + 1) { --band: #fffbf4; }
+html[data-design="perel"] .rows > .row:nth-child(3n + 2) { --band: #f4dfe2; }
+html[data-design="perel"] .rows > .row:nth-child(3n + 3) { --band: #cad6d5; }
+
+html[data-design="perel"] .row:not(.qa) > h2,
+html[data-design="perel"] .row > h2 {
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.6rem);
+  font-weight: 350;
+  letter-spacing: -0.015em;
+}
+
+html[data-design="perel"] .statement { font-size: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem); }
+
+html[data-design="perel"] .page-head { text-align: left; max-width: 40rem; }
+
+html[data-design="perel"] .profile-photo {
+  border-radius: 0 0 50% 50% / 0 0 3.5rem 3.5rem;
+}
+
+html[data-design="perel"] .site-footer {
+  --night: #0d074d;
+  --on-night: #fffbf4;
+  --on-night-muted: #c9c5e6;
+  --on-night-line: #2c2670;
+  border-radius: 50% 50% 0 0 / 4rem 4rem 0 0;
+  margin-top: 2rem;
+}
+
+/* ================================================================== */
+/* 2. GURALNIK: the name as the picture over a soft slate-to-white     */
+/*    gradient, plum and teal only, a quiet lowercase menu, hairlines  */
+/*    and thin arrows in place of icons.                               */
+/* ================================================================== */
+html[data-design="guralnik"] {
+  --serif: "Nunito Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --sans: "Questrial", "Century Gothic", Avenir, sans-serif;
+  --ink: #4c0128;
+  --ink-soft: #5e1a3c;
+  --muted: #7a4a62;
+  --paper: #ffffff;
+  --line: #e4d3dc;
+  --teal: #5aa1bc;
+}
+
+html[data-design="guralnik"] body { font-size: 1.02rem; line-height: 1.65; }
+
+html[data-design="guralnik"] h1,
+html[data-design="guralnik"] h2,
+html[data-design="guralnik"] h3 { font-weight: 800; letter-spacing: -0.005em; }
+
+html[data-design="guralnik"] a { color: var(--teal); }
+
+html[data-design="guralnik"] .site-header {
+  --night: #fff;
+  --on-night: #4c0128;
+  --on-night-line: #e9dde3;
+  border-top: 3px solid #4c0128;
+  border-bottom: 1px solid #4c0128;
+}
+
+html[data-design="guralnik"] .brand {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  letter-spacing: 0.25em;
+  text-transform: lowercase;
+}
+
+html[data-design="guralnik"] .site-nav a { text-transform: lowercase; font-size: 1.02rem; }
+html[data-design="guralnik"] .site-nav a:hover { color: var(--teal); text-decoration: none; }
+html[data-design="guralnik"] .site-nav a[aria-current="page"] { color: var(--teal); text-decoration-color: var(--teal); }
+
+html[data-design="guralnik"] .btn,
+html[data-design="guralnik"] .btn-book {
+  min-height: 2.6rem;
+  border: 1px solid var(--teal);
+  border-radius: 100px;
+  background: transparent;
+  color: #4c0128;
+  text-transform: lowercase;
+  font-family: var(--sans);
+}
+
+html[data-design="guralnik"] .btn:hover,
+html[data-design="guralnik"] .btn-book:hover { background: var(--teal); color: #fff; }
+
+/* Home: no photograph; NICK in tall teal capitals, FINNEMORE in heavy plum over it. */
+html[data-design="guralnik"] .portrait-band {
+  min-height: min(52rem, 92vh);
+  display: grid;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 45% 40% at 28% 85%, rgba(140, 92, 120, 0.55), transparent 70%),
+    linear-gradient(90deg, #586c86 0%, #7d93ab 30%, #a9bccd 50%, #e7ecf1 72%, #fff 85%);
+  color: #4c0128;
+}
+
+html[data-design="guralnik"] .portrait-band-photo { display: none; }
+
+html[data-design="guralnik"] .portrait-band-grid { min-height: 0; justify-items: end; }
+
+html[data-design="guralnik"] .portrait-band-copy {
+  max-width: none;
+  margin: 0;
+  padding: 4rem 0;
+  text-align: left;
+}
+
+html[data-design="guralnik"] .portrait-band h1 {
+  display: grid;
+  margin: 0;
+  color: #4c0128;
+  line-height: 0.86;
+}
+
+html[data-design="guralnik"] .portrait-band h1 .dn-w:first-child {
+  order: 2;
+  margin: -0.12em 0 0 -0.6em;
+  color: var(--teal);
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(6rem, 3rem + 12vw, 12rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(76, 1, 40, 0.35);
+}
+
+html[data-design="guralnik"] .portrait-band h1 .dn-w:last-child {
+  order: 1;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 1.5rem + 5.2vw, 6rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+html[data-design="guralnik"] .portrait-band-lead {
+  order: 0;
+  margin-top: 0.6rem;
+  color: #4c0128;
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.27em;
+  text-transform: lowercase;
+}
+
+html[data-design="guralnik"] .portrait-band-lead .lead-line { display: block; }
+
+/* Rows: a short teal rule over each heading; links marked with a thin arrow. */
+html[data-design="guralnik"] .row { border-top: 0; }
+
+html[data-design="guralnik"] .row > h2 {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--teal);
+  color: #4c0128 !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.6rem) !important;
+  font-weight: 800 !important;
+}
+
+html[data-design="guralnik"] .statement {
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  font-weight: 400;
+  color: #4c0128;
+}
+
+html[data-design="guralnik"] .more a::before,
+html[data-design="guralnik"] a.more::before {
+  content: "\2192\00a0";
+  color: var(--teal);
+}
+
+html[data-design="guralnik"] .page-head h1::before {
+  content: "";
+  display: block;
+  width: 5rem;
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--teal);
+}
+
+html[data-design="guralnik"] .profile-photo { filter: grayscale(1) contrast(1.05); }
+
+html[data-design="guralnik"] .site-footer {
+  --night: #fff;
+  --on-night: #4c0128;
+  --on-night-muted: #7a4a62;
+  --on-night-line: #e4d3dc;
+  border-top: 1px solid #4c0128;
+}
+
+html[data-design="guralnik"] .footer-brand { font-family: var(--sans); letter-spacing: 0.25em; text-transform: lowercase; }
+
+/* ================================================================== */
+/* 3. WINCH: a white header of plain links, a dark studio portrait     */
+/*    band with the name in pale-blue condensed capitals and one       */
+/*    italic serif line, a mission statement in Lora italic between    */
+/*    large quotation marks, red buttons.                              */
+/* ================================================================== */
+html[data-design="winch"] {
+  --serif: "Lora", Georgia, serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --cond: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --ink: #333;
+  --ink-soft: #444;
+  --muted: #666;
+  --paper: #fff;
+  --line: #e5e5e5;
+  --red: #bc0102;
+}
+
+html[data-design="winch"] body { font-family: var(--serif); font-size: 1.06rem; }
+
+html[data-design="winch"] h1,
+html[data-design="winch"] h2,
+html[data-design="winch"] h3 {
+  font-family: var(--cond);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-design="winch"] a { color: var(--red); }
+
+html[data-design="winch"] .site-header {
+  --night: #fff;
+  --on-night: #333;
+  --on-night-line: #e5e5e5;
+  border-bottom: 1px solid #ddd;
+}
+
+html[data-design="winch"] .brand {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+html[data-design="winch"] .site-nav { margin-inline: auto; }
+html[data-design="winch"] .site-nav a { font-family: var(--sans); font-size: 1rem; }
+html[data-design="winch"] .site-nav a:hover { color: #888; text-decoration: none; }
+
+html[data-design="winch"] .btn,
+html[data-design="winch"] .btn-book {
+  border: 0;
+  border-radius: 100px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+html[data-design="winch"] .btn:hover,
+html[data-design="winch"] .btn-book:hover { background: #d73e3d; color: #fff; }
+
+html[data-design="winch"] .btn-secondary { background: #fff; color: var(--red); border: 1px solid var(--red); }
+
+/* Home: the portrait band, the photograph in the middle of a dark wood-brown studio light. */
+html[data-design="winch"] .portrait-band {
+  min-height: 32rem;
+  background: radial-gradient(ellipse 55% 85% at 50% 40%, #3b2a1f 0%, #1a110c 55%, #0b0706 100%);
+}
+
+html[data-design="winch"] .portrait-band-grid { min-height: 32rem; align-content: end; }
+
+html[data-design="winch"] .portrait-band-photo {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 32rem;
+  max-width: none;
+  margin: 0;
+  transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 42%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 42%, #000 55%, transparent 100%);
+}
+
+html[data-design="winch"] .portrait-band-photo img { height: 100%; object-fit: cover; object-position: 50% 0; background: transparent; }
+
+html[data-design="winch"] .portrait-band-copy {
+  max-width: 30rem;
+  margin: 0;
+  padding: 0 0 3rem;
+  text-align: center;
+}
+
+html[data-design="winch"] .portrait-band h1 {
+  margin-bottom: 0.25rem;
+  color: #b7e0f2;
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+html[data-design="winch"] .portrait-band-lead {
+  color: #fff;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+html[data-design="winch"] .portrait-band-lead .lead-line { display: block; }
+
+/* Rows: centred, the heading in condensed bold, the record as Winch's mission statement. */
+html[data-design="winch"] .row {
+  display: block;
+  max-width: 50rem;
+  margin-inline: auto;
+  border-top: 0;
+  text-align: center;
+}
+
+html[data-design="winch"] .row > h2 {
+  margin-bottom: 1.25rem !important;
+  color: #333 !important;
+  font-family: var(--cond) !important;
+  font-size: clamp(1.9rem, 1.6rem + 1vw, 2.6rem) !important;
+  font-weight: 700 !important;
+}
+
+html[data-design="winch"] .row-body { max-width: none; }
+html[data-design="winch"] .row-body p:not(.statement) { margin-inline: auto; }
+html[data-design="winch"] .action { justify-content: center; }
+
+html[data-design="winch"] .statement {
+  position: relative;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 0 2.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+html[data-design="winch"] .statement::before,
+html[data-design="winch"] .statement::after {
+  position: absolute;
+  color: #ccc;
+  font-family: Georgia, serif;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+html[data-design="winch"] .statement::before { content: "\201C"; left: 0; top: -0.6rem; }
+html[data-design="winch"] .statement::after { content: "\201D"; right: 0; bottom: -2.2rem; }
+
+/* Inner pages: the title in white condensed capitals on a dark band. */
+html[data-design="winch"] .page-head {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-block: 3rem;
+  color: #fff;
+}
+
+html[data-design="winch"] .page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: linear-gradient(90deg, #1f3f66, #5a2236);
+}
+
+html[data-design="winch"] main { position: relative; z-index: 0; overflow-x: clip; }
+
+html[data-design="winch"] .page-head h1 { color: #fff; text-transform: uppercase; }
+html[data-design="winch"] .page-head .lead,
+html[data-design="winch"] .page-head .lead a { color: #f1f1f1; }
+
+html[data-design="winch"] .site-footer {
+  --night: #222;
+  --on-night: #fff;
+  --on-night-muted: #bbb;
+  --on-night-line: #3a3a3a;
+}
+
+html[data-design="winch"] .footer-brand { font-family: var(--cond); font-weight: 700; text-transform: uppercase; }
+
+/* ================================================================== */
+/* 4. EPSTEIN: one photograph on charcoal with the wordmark and links  */
+/*    laid on it in white, no headline, no button; Helvetica only,     */
+/*    black on white; the About page as one paragraph by a portrait.   */
+/* ================================================================== */
+html[data-design="epstein"] {
+  --serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ink: #000;
+  --ink-soft: #222;
+  --muted: #555;
+  --paper: #fff;
+  --line: #e6e6e6;
+}
+
+html[data-design="epstein"] h1,
+html[data-design="epstein"] h2,
+html[data-design="epstein"] h3 { font-weight: 400; letter-spacing: -0.01em; }
+
+html[data-design="epstein"] body { font-size: 1.1rem; line-height: 1.82; }
+
+html[data-design="epstein"] .site-header {
+  --night: #fff;
+  --on-night: #000;
+  --on-night-line: #e6e6e6;
+}
+
+html[data-design="epstein"] body:has(.portrait-band) .site-header {
+  --night: transparent;
+  --on-night: #fff;
+  --on-night-line: rgba(255, 255, 255, 0.25);
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+html[data-design="epstein"] .header-bar { min-height: 6.5rem; }
+
+html[data-design="epstein"] .brand {
+  font-family: var(--sans);
+  font-size: clamp(1.7rem, 1.4rem + 1vw, 2.5rem);
+  font-weight: 400;
+}
+
+html[data-design="epstein"] .site-nav a { font-size: 1.05rem; }
+html[data-design="epstein"] .site-nav a[aria-current="page"] { text-underline-offset: 0.5em; }
+
+html[data-design="epstein"] .btn-book {
+  border: 0;
+  padding-inline: 0;
+  background: transparent !important;
+  color: var(--on-night) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+html[data-design="epstein"] .btn {
+  border-radius: 0;
+  font-weight: 400;
+}
+
+/* Home: the photograph alone, set right of centre on a charcoal wall, 45rem tall. */
+html[data-design="epstein"] .portrait-band {
+  min-height: min(45rem, 88vh);
+  background:
+    radial-gradient(ellipse 30% 60% at 62% 55%, rgba(60, 66, 74, 0.55), transparent 70%),
+    linear-gradient(100deg, #1b1e22 0%, #2a2f35 45%, #1f2327 70%, #15171a 100%);
+}
+
+html[data-design="epstein"] .portrait-band-grid { min-height: min(45rem, 88vh); }
+
+html[data-design="epstein"] .portrait-band-photo {
+  position: absolute;
+  inset: auto auto 0 58%;
+  width: min(34rem, 70vw);
+  max-width: none;
+  margin: 0;
+  transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 62% at 50% 45%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 62% at 50% 45%, #000 55%, transparent 100%);
+}
+
+html[data-design="epstein"] .portrait-band-photo img { height: auto; background: transparent; }
+
+/* No headline on the photograph: the name stays for screen readers only. */
+html[data-design="epstein"] .portrait-band-copy {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Rows: one column, the heading 42px regular above, the words at 19/34. */
+html[data-design="epstein"] .rows { max-width: 64rem; }
+
+html[data-design="epstein"] .row { display: block; border-top: 0; padding-block: 3.5rem 1rem; }
+
+html[data-design="epstein"] .row > h2 {
+  margin-bottom: 1.5rem !important;
+  color: #000 !important;
+  font-family: var(--sans) !important;
+  font-size: clamp(2rem, 1.7rem + 1vw, 2.65rem) !important;
+  font-weight: 400 !important;
+}
+
+html[data-design="epstein"] .statement {
+  max-width: 40rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.82;
+}
+
+html[data-design="epstein"] .page-head { padding-top: 3rem; }
+
+html[data-design="epstein"] .about-grid { align-items: start; }
+
+html[data-design="epstein"] .site-footer {
+  --night: #191919;
+  --on-night: #fff;
+  --on-night-muted: #aaa;
+  --on-night-line: #333;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 6px);
+}
+
+html[data-design="epstein"] .footer-brand { font-family: var(--sans); }
+
+/* ================================================================== */
+/* The switcher bar (preview only).                                    */
+/* ================================================================== */
+.dn-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 20px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 100px;
+  background: #111;
+  color: #fff;
+  font: 500 15px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+}
+
+.dn-bar .dn-label { white-space: nowrap; }
+.dn-bar .dn-label b { font-weight: 700; }
+.dn-bar .dn-dots { display: flex; gap: 6px; }
+
+.dn-bar button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 100px;
+  background: #2b2b2b;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dn-bar button:hover { background: #444; }
+.dn-bar .dn-next { background: #fff; color: #111; font-weight: 700; }
+.dn-bar .dn-next:hover { background: #e8e8e8; }
+.dn-bar .dn-dot { min-width: 40px; padding: 0; }
+.dn-bar .dn-dot[aria-pressed="true"] { background: #fff; color: #111; }
+
+@media (max-width: 40rem) {
+  .dn-bar { gap: 6px; padding: 6px; font-size: 13px; }
+  .dn-bar .dn-label { display: none; }
+  .dn-bar .dn-dot { min-width: 34px; }
+}
+
+body { padding-bottom: 72px; }
+
+/* ---- fixes after the first look ---- */
+html[data-design="perel"] .portrait-band-grid { display: flex; flex-direction: column; }
+html[data-design="guralnik"] .site-nav a,
+html[data-design="guralnik"] .site-footer a { color: #4c0128; }
+html[data-design="guralnik"] .site-nav a[aria-current="page"] { color: var(--teal); }
+html[data-design="winch"] .site-nav a { color: #333; }
+html[data-design="winch"] .site-footer a { color: #fff; }
+html[data-design="winch"] .portrait-band-copy { max-width: 38rem; }
+html[data-design="epstein"] .portrait-band {
+  background:
+    radial-gradient(ellipse 30% 60% at 62% 55%, rgba(48, 54, 62, 0.35), transparent 70%),
+    linear-gradient(100deg, #0e1013 0%, #1b1f24 45%, #13161a 70%, #0a0b0d 100%);
+}
+
+/* ---- phone fixes ---- */
+@media (max-width: 59.99rem) {
+  html[data-design="guralnik"] .portrait-band { min-height: 34rem; }
+  html[data-design="guralnik"] .portrait-band-grid { justify-items: start; }
+  html[data-design="guralnik"] .portrait-band h1 .dn-w:first-child { margin: -0.1em 0 0; font-size: clamp(5rem, 2rem + 18vw, 9rem); }
+  html[data-design="guralnik"] .portrait-band h1 .dn-w:last-child { font-size: clamp(2.4rem, 1rem + 7vw, 4rem); }
+
+  html[data-design="winch"] .portrait-band,
+  html[data-design="winch"] .portrait-band-grid { min-height: 0; }
+  html[data-design="winch"] .portrait-band-photo {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 98%);
+  }
+  html[data-design="winch"] .portrait-band-copy { max-width: none; margin-top: -3.5rem; padding-bottom: 2.5rem; }
+
+  html[data-design="epstein"] .portrait-band,
+  html[data-design="epstein"] .portrait-band-grid { min-height: 0; }
+  html[data-design="epstein"] .portrait-band-photo {
+    position: relative;
+    inset: auto;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+    padding-top: 6rem;
+    transform: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .dn-bar .dn-next-more { display: none; }
+}
+
+/* Winch: the name and line stand in front of the photograph, left of the face. */
+html[data-design="winch"] .portrait-band-copy { position: relative; z-index: 1; }
+@media (min-width: 60rem) {
+  html[data-design="winch"] .portrait-band-copy { max-width: 32rem; }
+}
+
+/* Perel: inner page titles in the same centred column as the sections. */
+html[data-design="perel"] .page-head { max-width: none; }
+html[data-design="perel"] .page-head > .container { max-width: calc(40rem + 2 * var(--gutter)); }
