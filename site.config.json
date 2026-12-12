@@ -5,7 +5,9 @@
     "Run `npm run build` afterwards: it rebuilds the site and regenerates PLACEHOLDERS.md."
   ],
   "_sources": {
-    "mentor.*, offer.freeSessions": "Nick's own words, his order of 19 October 2026: he has mentored students and young adults for five years; though he is young, that has played to his advantage, because he has seen many people go through tech addiction and has been able to get them out of it; a 100% satisfaction rate across 23 clients; the first five sessions are free, as a diagnostic.",
+    "mentor.name, mentor.years, mentor.clients, mentor.satisfaction, mentor.clientGroups, offer.freeSessions": "Nick's own words, his order of 19 October 2026: he has mentored students and young adults for five years; though he is young, that has played to his advantage, because he has seen many people go through tech addiction and has been able to get them out of it; a 100% satisfaction rate across 23 clients; the first five sessions are free, as a diagnostic.",
+    "mentor.background.*": "Nick's own words, his order of 25 October 2026 (the Manager's brief deeprest-three-versions.md): he grew up in Hong Kong; he engaged with psychology and studied it; he went to Imperial, where he continued studying it; he is going on to Cambridge to do an education and educational psychology degree; his approach has always been practical: what exercises can we do to create a tangible improvement week on week? The brief adds: keep his tense, and add no course title, college, year or grade he hasn't given.",
+    "mentor.photo.*": "His own LinkedIn profile picture, fetched on 25 October 2026 from his signed-in LinkedIn at the largest size LinkedIn serves it, 800 by 800 pixels (artifact profile-displayphoto-shrink_800_800), and LinkedIn's own 400 by 400 artifact for smaller screens; the files are LinkedIn's, unedited.",
     "mentor.legalName": "The name on his own Google account.",
     "site.url": "deepestrest.com, registered on Nick's Cloudflare account and served by GitHub Pages.",
     "practice.email": "hello@deepestrest.com, a Cloudflare Email Routing address on his domain that forwards to his Gmail.",
@@ -25,7 +27,23 @@
     "years": 5,
     "clients": 23,
     "satisfaction": "100%",
-    "clientGroups": "students and young adults"
+    "clientGroups": "students and young adults",
+    "background": {
+      "grewUp": "Hong Kong",
+      "subject": "psychology",
+      "university": "Imperial",
+      "nextUniversity": "Cambridge",
+      "nextDegree": "an education and educational psychology degree",
+      "approach": "practical",
+      "approachQuestion": "what exercises can we do to create a tangible improvement week on week?"
+    },
+    "photo": {
+      "src": "img/nick-finnemore-800.jpg",
+      "srcSmall": "img/nick-finnemore-400.jpg",
+      "width": 800,
+      "height": 800,
+      "smallWidth": 400
+    }
   },
   "offer": {
     "freeSessions": 5
@@ -37,7 +55,6 @@
     "lastUpdated": "27 October 2026"
   },
   "_dropped": [
-    { "fact": "A photograph of Nick", "use": "the About page" },
     { "fact": "Fees after the five free sessions, and how to pay", "use": "a fees section; the site says only that the first five sessions are free" },
     { "fact": "What the five free diagnostic sessions cover", "use": "the Home and Mentoring pages and the FAQ, which say only that the first five sessions are free, as a diagnostic" },
     { "fact": "What happens after the five free sessions", "use": "the Mentoring page and the FAQ" },
@@ -45,7 +62,7 @@
     { "fact": "Session length, where sessions happen and how they are held (for example, one to one)", "use": "the pages; the Calendly event uses Calendly's defaults (30 minutes, Google Meet). The booking calendar shows the length, and of the place only \"Web conferencing details provided upon confirmation.\" (src/data/calendly-third-parties.json, bookingFlow), so the privacy policy names no conferencing service" },
     { "fact": "When Nick is available", "use": "the Calendly event, which uses Calendly's default of weekdays, 9am to 5pm UK time, minus busy times in his Google Calendar" },
     { "fact": "The ages Nick works with, and whether he mentors under-18s", "use": "the Mentoring page and the privacy policy" },
-    { "fact": "Nick's background beyond mentoring, such as training or qualifications", "use": "the About page" },
+    { "fact": "Nick's background beyond his own words: the titles, colleges, years or grades of his studies, and any training or qualifications", "use": "the About page, which gives his background only as he gave it" },
     { "fact": "How the 100% satisfaction rate was measured", "use": "a note beside the figure" },
     { "fact": "Any cancellation terms beyond Calendly's own cancel and reschedule links", "use": "the FAQ and booking page" },
     { "fact": "A telephone number and postal address", "use": "the Contact page and the privacy policy" },
