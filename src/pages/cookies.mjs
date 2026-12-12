@@ -52,7 +52,6 @@ export default {
       : '<p>No observation has been recorded yet.</p>';
     return `
 ${pageHead({
-  eyebrow: 'Cookies',
   title: 'Cookie notice',
   lead: 'This website sets no cookies of its own and uses no analytics or advertising trackers. Cookies are set only if you choose to load the booking calendar, and they come from Calendly and the services it uses.',
 })}

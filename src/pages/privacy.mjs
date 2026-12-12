@@ -64,7 +64,6 @@ export default {
     const seen = thirdParties(new URL(site.url).hostname);
     return keepRefsTogether(`
 ${pageHead({
-  eyebrow: 'Privacy',
   title: 'Privacy policy',
   lead: 'How DeepRest collects, uses and protects your personal information, and your rights under UK data protection law: the UK GDPR and the Data Protection Act&nbsp;2018.',
 })}
