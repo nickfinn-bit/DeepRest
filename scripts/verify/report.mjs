@@ -8,13 +8,14 @@ const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), '
 
 // Statements in the site's text that rest on outside facts, and where each was checked.
 const TEXT_SOURCES = [
-  `Nick's three facts (five years mentoring students and young adults; a 100% satisfaction rate across 23 clients; the first five sessions free, as a diagnostic): his order of 19 October 2026, recorded in site.config.json under _sources. His order also said that being young has played to his advantage, because he has seen many people go through tech addiction and been able to get them out of it; the site leaves those words off, as the brief limits it to his three facts, and PLACEHOLDERS.md asks him about them`,
+  `Nick's first three facts (five years mentoring students and young adults; a 100% satisfaction rate across 23 clients; the first five sessions free, as a diagnostic): his order of 19 October 2026, recorded in site.config.json under _sources. His order also said that being young has played to his advantage, because he has seen many people go through tech addiction and been able to get them out of it; the site leaves those words off, and PLACEHOLDERS.md asks him about them`,
+  `His background and approach (he grew up in Hong Kong; he engaged with psychology and studied it; he went to Imperial, where he continued studying it; he is going on to Cambridge to do an education and educational psychology degree; his approach has always been practical: what exercises can we do to create a tangible improvement week on week?): his order of 25 October 2026, recorded in site.config.json under _sources, with no course title, college, year or grade added`,
+  'His photograph: his own LinkedIn profile picture, at the largest size LinkedIn serves it (800 by 800 pixels) and LinkedIn\'s 400-pixel version, recorded in site.config.json under _sources',
   'His full name, Nicholas Finnemore, used as data controller in the privacy policy: the name on his Google account',
   'The booking event, its optional question ("Please share anything that will help prepare for our meeting."), guests allowed and Google Calendar connection: the Calendly event "Free diagnostic session" as configured on calendly.com/nicholas-finnemore/free-diagnostic',
   'The session held on "the web-conferencing service whose details come with your booking confirmation", in the privacy policy: the booking flow\'s own words, "Web conferencing details provided upon confirmation.", as the Calendly check read them (below, under Calendly). The event is set to Google Meet, but the flow does not show it, so the pages do not name it',
   'Calendly confirmation emails carry links to cancel and reschedule: Calendly\'s standard invitee emails',
   'hello@deepestrest.com forwards to Nick\'s Gmail through Cloudflare Email Routing: the routing rule on his Cloudflare account',
-  'Samaritans, 116 123, free from landlines and mobiles, day or night, 365 days a year: https://www.samaritans.org/how-we-can-help/contact-samaritan/',
   'ICO complaints and helpline 0303 123 1113: https://ico.org.uk/make-a-complaint/',
   'Calendly, LLC, Google LLC, Cloudflare, Inc. and GitHub, Inc. each state that they comply with the UK Extension to the EU-U.S. Data Privacy Framework: https://calendly.com/legal/privacy-notice, https://policies.google.com/privacy/frameworks, https://www.cloudflare.com/privacypolicy/, https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
   'UK law treats personal data sent to US organisations certified under the UK Extension as adequately protected: Data Protection (Adequacy) (United States of America) Regulations 2023, https://www.legislation.gov.uk/uksi/2023/1028/made',
@@ -116,6 +117,8 @@ const live = Boolean(layoutFile?.live);
 const testedAt = layoutFile?.testedAt ?? '';
 const yes = (b) => (b ? '✅' : '❌');
 const where = (data) => (data ? (data.live ? 'live' : 'local') : '');
+// A local run leaves the hosting and PageSpeed results of the last live run in place: say so.
+const earlier = live ? '' : ', from the last run against the live site, not this one';
 // A summary row, or 'not run' when that check left no results.
 const row = (data, text) => (data ? text : text.replace(/^(\| [^|]+\| [^|]+\| ).*$/, '$1not run |'));
 const name = (slug) => PAGES.find((p) => p.slug === slug)?.name ?? slug;
@@ -152,9 +155,9 @@ out(
   '',
   '| Check | Target | Result |',
   '|---|---|---|',
-  ...(hosting ? [`| Hosting: DNS, HTTPS, redirects, every page live and identical to the build | all pass | ${yes(hosting.pass)} ${hostChecks.filter((c) => c.ok).length}/${hostChecks.length} |`] : []),
+  ...(hosting ? [`| Hosting: DNS, HTTPS, redirects, every page live and identical to the build${earlier ? ` (${earlier.slice(2)})` : ''} | all pass | ${yes(hosting.pass)} ${hostChecks.filter((c) => c.ok).length}/${hostChecks.length} |`] : []),
   row(lh, `| Lighthouse, mobile and desktop, ${lhAll.length / 2} pages (${where(lh)}) | 95+ in Performance, Accessibility, Best Practices and SEO | ${yes(lhAll.length && lhAll.every((r) => r.pass))} ${lhAll.filter((r) => r.pass).length}/${lhAll.length} pass in every run; lowest score in any of ${lh?.runsPerPage} runs: **${lhLowest}**${lhAll.some((r) => r.failedAttempt) ? `; ${lhAll.filter((r) => r.failedAttempt).length} re-run after ${lhAll.reduce((n, r) => n + failedAttempts(r).length, 0)} failed attempts, shown below` : ''} |`),
-  ...(psi ? [`| PageSpeed Insights (Lighthouse on Google's servers), mobile and desktop, ${psi.results.length} pages (live) | 95+ in all four categories | ${yes(psi.results.every((r) => r.pass))} ${psi.results.filter((r) => r.pass).length}/${psi.results.length} pages; lowest score: **${psiLowest}** |`] : []),
+  ...(psi ? [`| PageSpeed Insights (Lighthouse on Google's servers), mobile and desktop, ${psi.results.length} pages (live${earlier}) | 95+ in all four categories | ${yes(psi.results.every((r) => r.pass))} ${psi.results.filter((r) => r.pass).length}/${psi.results.length} pages; lowest score: **${psiLowest}** |`] : []),
   row(layout, `| Horizontal scroll, ${WIDTHS.length} widths × ${PAGES.length} pages (${where(layoutFile)}) | 0 | ${yes(lay.length && lay.every((r) => r.horizontalScroll === 0))} largest: **${Math.max(...lay.map((r) => r.horizontalScroll))} px** over ${lay.length} page-widths |`),
   row(layout, `| Layout shift during load | under 0.1 | ${yes(lay.length && lay.every((r) => r.cls < 0.1))} largest: **${Math.max(...lay.map((r) => r.cls)).toFixed(4)}**; with the Calendly calendar auto-loading: ${Math.max(0, ...inline.map((r) => r.clsWhenRemembered ?? 0)).toFixed(4)} |`),
   row(layout, `| Layout faults: text cut off or overlapping, elements past the screen edge | 0 | ${yes(lay.length && lay.every((r) => !r.cut.length && !r.overlaps.length && !r.offenders.length))} **${lay.reduce((n, r) => n + r.cut.length + r.overlaps.length + r.offenders.length, 0)}**: ${lay.reduce((n, r) => n + r.cut.length, 0)} cut, ${lay.reduce((n, r) => n + r.overlaps.length, 0)} overlapping, ${lay.reduce((n, r) => n + r.offenders.length, 0)} past the edge |`),
@@ -169,7 +172,11 @@ out(
   row(facts, `| Protected titles used for Nick (psychologist, therapist, counsellor, HCPC and BPS titles) | 0 | ${yes(facts?.protectedTitles === 0)} **${facts?.protectedTitles}** on any page, in its text, title, description or sharing tags |`),
   row(facts, `| Clinical or medical claims | 0 | ${yes(facts?.clinicalClaims === 0)} **${facts?.clinicalClaims}** |`),
   row(facts, `| Invented facts | 0 | ${yes(facts?.inventedFacts === 0)} **${facts?.inventedFacts}** unexplained figures or contact details |`),
-  row(facts, `| Claims beyond Nick's three facts, of the kinds found and removed | 0 | ${yes(facts?.retiredClaims === 0)} **${facts?.retiredClaims}** left on the pages; ${facts?.retiredList?.length} kinds were found in ${facts?.retiredList?.reduce((n, r) => n + r.found.length, 0)} places, listed below by page with their fixes |`),
+  row(facts, `| Claims beyond Nick's facts, of the kinds found and removed | 0 | ${yes(facts?.retiredClaims === 0)} **${facts?.retiredClaims}** left; ${facts?.retiredList?.length} kinds were found in ${facts?.retiredList?.reduce((n, r) => n + r.found.length, 0)} places, each listed below with its fix |`),
+  row(facts, `| His facts in his bio, the About page: his background and approach, and his first three | ${facts?.hisFacts?.of ?? 8}/${facts?.hisFacts?.of ?? 8} | ${yes(facts?.hisFacts && facts.hisFacts.onAbout === facts.hisFacts.of)} **${facts?.hisFacts?.onAbout}/${facts?.hisFacts?.of}** |`),
+  row(facts, `| Details of his background he has not given (course title, college, year, grade, qualification, birthplace, other universities) | 0 | ${yes(facts?.beyondHisFacts === 0)} **${facts?.beyondHisFacts}** in ${facts?.beyondList?.length} kinds, on any page |`),
+  row(facts, `| His photograph in the bio: his LinkedIn profile picture | shown at its recorded size | ${yes(facts?.photo?.pass)} ${facts?.photo?.files?.map((f) => `${f.src}: **${f.measured}**`).join('; ')} |`),
+  row(facts, `| Caveats he took off (urgent-help signposting, “mentoring is not therapy”) until he writes his own | counted | **${facts?.caveats}** on any page |`),
   row(facts, `| Claims beyond his three facts in the booking calendar (the Calendly event's description, ${where(cal)}) | 0 | ${facts?.calendar?.measured ? `${yes(facts.calendar.pass)} **${facts.calendar.retired.length + facts.calendar.protectedTitles.length + facts.calendar.clinicalClaims.length}**: “${facts.calendar.description}”` : '❌ not read'} |`),
   row(typo, `| Punctuation and spacing slips (${where(typo)}) | 0 | ${yes(typo?.pass)} **${typo?.slips}** on ${PAGES.length} pages and in site.js's messages; self-test: ${typo?.selfTest?.failed === 0 ? `passes (${typo.selfTest.cases} made-up cases; the old live privacy policy's “Cloudflare, Inc..” caught)` : `${typo?.selfTest?.failed} failures`} |`),
   row(human, `| Human-speed pass: every page at every width scrolled at reading speed, every capture looked at (${where(human)}) | ${PAGES.length * WIDTHS.length} page-widths; defects left 0 | ${yes(human && review && human.pageWidths === PAGES.length * WIDTHS.length && review.captures === human.captures && review.defectsLeft === 0)} ${human?.pageWidths} page-widths and ${human ? human.runs.length - human.pageWidths : 0} opened states at ${human?.speed} px a second, ${human?.captures} captures, ${review ? `${review.captures} looked at; defects found ${review.defects.length}, left **${review.defectsLeft}**` : 'not yet looked at'} |`),
@@ -188,7 +195,7 @@ if (hosting) {
   out(
     '## Hosting',
     '',
-    `Checked from this machine against ${hosting.site}, with DNS asked of 1.1.1.1 and 8.8.8.8.`,
+    `Checked from this machine against ${hosting.site}, with DNS asked of 1.1.1.1 and 8.8.8.8${earlier}.`,
     '',
     '| Check | Result | Detail |',
     '|---|---|---|',
@@ -279,7 +286,7 @@ if (layout) {
   }
   out(
     '',
-    `Every cell links to its full-page screenshot. The FAQ also has screenshots with every answer open (\`screenshots/faq/<width>-answers-open.png\`). Headings used the site's own serif font in ${layout.filter((r) => r.serifLoaded).length} of ${layout.length} loads. Console errors: ${layout.reduce((n, r) => n + r.consoleErrors.length, 0)}.`,
+    `Every cell links to its full-page screenshot. ${layout.some((r) => r.answersOpenChecked) ? 'Pages with collapsed answers also have screenshots with every answer open (\`screenshots/<page>/<width>-answers-open.png\`). ' : ''}Headings used the site's own serif font in ${layout.filter((r) => r.serifLoaded).length} of ${layout.length} loads. Console errors: ${layout.reduce((n, r) => n + r.consoleErrors.length, 0)}.`,
     '',
   );
   if (frames.length) {
@@ -316,6 +323,12 @@ if (cal) {
     '',
     `Screenshots of the details form reached at each width: [calendly/](calendly/) (\`inline-<width>.png\`). Content Security Policy violations recorded during these tests: ${inline.reduce((n, r) => n + (r.cspViolations?.length ?? 0), 0) + popup.reduce((n, r) => n + (r.cspViolations?.length ?? 0), 0)}.`,
     '',
+    ...(inline.some((r) => r.loadRetried)
+      ? [`Calendly's page stayed blank for 45 seconds and the booking page was reloaded once, as a person would, at: ${inline.filter((r) => r.loadRetried).map((r) => `${r.width} px (${r.calendarLoaded ? 'the calendar then loaded' : 'still blank'})`).join(', ')}. Screenshots of the blank frame: \`calendly/inline-<width>-load.png\`.`, '']
+      : []),
+    ...(cal.dnsMapped?.length
+      ? [`This machine's DNS filter has no answer for ${cal.dnsMapped.length} hosts Calendly's page may use (${cal.dnsMapped.join(', ')}), so Chrome was given their public-DNS addresses; without OneTrust's location lookup among them, Calendly's banner follows rules for elsewhere. Hosts that still did not resolve: ${cal.unresolvedHosts?.length ? cal.unresolvedHosts.join(', ') : 'none'}.`, '']
+      : []),
     'Since tests never book, the message after a booking was tested by sending the page the message Calendly sends when a session is booked (`calendly.event_scheduled`, from `https://calendly.com`); “Book another session” was then pressed and had to bring back a fresh calendar.',
     '',
     '**Popup from the header button**: on every page, the button first asks before loading Calendly, then opens Calendly\'s popup with the calendar drawn, which then closes; after a reload, with the choice remembered, the popup opens straight away.',
@@ -346,6 +359,11 @@ if (cal) {
       `| Declined | ${seen.declined.hosts.length}: ${seen.declined.hosts.join(', ')} | ${d.services.length}: ${svc(d.services)} | ${d.items.length}: ${items(d.items)} |`,
       `| Accepted | ${seen.accepted.hosts.length}: ${seen.accepted.hosts.join(', ')} | ${a.services.length}: ${svc(a.services)} | ${a.items.length}: ${items(a.items)} |`,
       '',
+      ...(seen.accepted.bannerAccepted === false
+        ? [`In the accepting run Calendly's banner did not appear${seen.accepted.attempts ? ` in ${seen.accepted.attempts} fresh browsers` : ''}, so nothing was accepted and that row is not a measurement of accepting; the privacy policy and cookie notice keep the list from the last complete measurement.`, '']
+        : seen.accepted.attempts > 1
+          ? [`Calendly's banner appeared in the accepting run at try ${seen.accepted.attempts}; it shows only after a lookup of the visitor's location, which this machine's DNS filter can block.`, '']
+          : []),
       `Only when accepted: ${svc(a.services.filter((s) => !d.services.includes(s))) || 'nothing'}, which stored ${items(onlyAccepted('items')) || 'nothing'}. Unidentified hosts or items: ${[...new Set([...d.unknown, ...a.unknown])].length}.`,
       '',
     );
@@ -378,7 +396,7 @@ if (links) {
     '',
     'External sites:',
     '',
-    ...ext.map((l) => `- ${yes(l.ok)} ${l.status} ${l.resolved}`),
+    ...ext.map((l) => `- ${yes(l.ok)} ${l.status} ${l.resolved}${l.publicDns ? ` (this machine's DNS answered "no such host"; found and fetched through public DNS, ${l.publicDns})` : ''}`),
     '',
     `Telephone links: ${links.distinctLinks.filter((l) => l.kind === 'telephone').map((l) => `\`${l.href}\``).join(', ')}. Email links: ${links.distinctLinks.filter((l) => l.kind === 'email').map((l) => `\`${l.href}\``).join(', ')}.`,
     '',
@@ -392,13 +410,26 @@ if (facts) {
     '',
     `**Placeholders: ${facts.placeholders}.** Facts that are not known were left out of the pages rather than shown as placeholders; [PLACEHOLDERS.md](../PLACEHOLDERS.md) lists them under "Left out for want of a fact".`,
     '',
-    '| Page | Unexplained figures or contact details | Protected titles | Clinical claims | Claims beyond his three facts |',
-    '|---|---|---|---|---|',
-    ...facts.pages.map((p) => `| ${name(p.page)} | ${p.flags.length} | ${p.protectedTitles.length} | ${p.clinicalClaims.length} | ${p.retired?.length ?? '–'} |`),
+    '| Page | Unexplained figures or contact details | Protected titles | Clinical claims | Retired claims | Details beyond his background | Caveats | His facts |',
+    '|---|---|---|---|---|---|---|---|',
+    ...facts.pages.map((p) => `| ${name(p.page)} | ${p.flags.length} | ${p.protectedTitles.length} | ${p.clinicalClaims.length} | ${p.retired?.length ?? '–'} | ${p.beyond?.length ?? '–'} | ${p.caveats?.length ?? '–'} | ${p.hisFacts?.length ?? '–'}/${facts.hisFacts?.of ?? '–'} |`),
     '',
-    `**Protected titles: ${facts.protectedTitles}.** Each page's visible text, title, description and sharing tags were searched for: ${facts.protectedPatterns.map((p) => `\`${p}\``).join(', ')}.`,
+    ...(facts.hisFacts
+      ? [`**His facts on the About page, his bio: ${facts.hisFacts.onAbout}/${facts.hisFacts.of}.** Each must appear there in his words:`, '', ...facts.hisFacts.list.map((f) => `- ${yes(f.onAbout)} ${f.fact} (“${f.words}”; on ${f.pages.map((p) => name(p) || p).join(', ')})`), '']
+      : []),
+    ...(facts.photo
+      ? [`**His photograph: ${facts.photo.pass ? 'shown' : 'not as recorded'}.** The About page's portrait (alt “${facts.photo.alt}”) uses ${facts.photo.files.map((f) => `${f.src}, measured ${f.measured} pixels, ${f.bytes} bytes${f.onPage ? '' : ' (not on the page)'}`).join('; and ')}.`, '']
+      : []),
+    `**Protected titles: ${facts.protectedTitles}.** Each page's visible text, title, description and sharing tags were searched for: ${facts.protectedPatterns.map((p) => `\`${p}\``).join(', ')}; and for “psychology” anywhere but in the phrases of his background, ${(facts.studiedPhrases ?? []).map((p) => `\`${p}\``).join(', ')}: he studied psychology, which is a fact, not a title.`,
     '',
-    `**Clinical claims: ${facts.clinicalClaims}.** The same text was searched for: ${facts.clinicalPatterns.map((p) => `\`${p}\``).join(', ')}. "Diagnostic" is Nick's own word for the free sessions; the site says plainly that mentoring is not therapy or medical care.`,
+    `**Clinical claims: ${facts.clinicalClaims}.** The same text was searched for: ${facts.clinicalPatterns.map((p) => `\`${p}\``).join(', ')}. "Diagnostic" is Nick's own word for the free sessions.`,
+    '',
+    ...(facts.beyondList
+      ? [`**Details of his background beyond his words: ${facts.beyondHisFacts}.** The same text was searched for each kind of detail he has not given:`, '', ...facts.beyondList.map((b) => `- ${b.left.length ? `❌ ${b.left.join('; ')}` : '✅ 0'} ${b.claim}: \`${b.pattern.replace(/\|/g, '\\|')}\``), '']
+      : []),
+    ...(facts.caveatPatterns
+      ? [`**Caveats: ${facts.caveats}.** By his order of 25 October 2026 the urgent-help signposting (999, NHS 111, Samaritans) and every “mentoring is not therapy” line are off every page until he writes his own; the privacy and cookie pages' legal text stays. The same text was searched for ${facts.caveatPatterns.map((p) => `\`${p}\``).join(', ')}; this is a count, not a pass or fail, so his own caveats can return.`, '']
+      : []),
     '',
     `**Invented facts: ${facts.inventedFacts}.** The scan looks for money, percentages, email addresses, postcodes, long quotations and any figure at all. Every one left must be one of these, each checked against its source:`,
     '',
@@ -411,22 +442,14 @@ if (facts) {
     '',
     ...TEXT_SOURCES.map((t) => `- ${t}`),
     '',
-    'There are no testimonials. Wording beyond Nick\'s three facts is listed for him to check at the end of PLACEHOLDERS.md.',
+    'There are no testimonials. Wording beyond Nick\'s own words is listed for him to check at the end of PLACEHOLDERS.md.',
     '',
   );
   if (facts.retiredList) {
     const places = facts.retiredList.flatMap((r) => r.found.map(([page, words, found]) => ({ page, words, found, claim: r.claim })));
     const label = { footer: 'Footer, every page', 'booking calendar': 'Booking calendar: the Calendly event’s description, on the booking page and in the popup on every page' };
     out(
-      `**Claims beyond Nick's three facts: ${facts.retiredClaims} left on the pages, ${facts.calendar?.retired.length ?? '?'} in the booking calendar.** Every page was read, sentence by sentence, against his three facts, and each claim found beyond them was removed or rewritten. Where each was, page by page:`,
-      '',
-      '| Page | Claim | Its words | Found |',
-      '|---|---|---|---|',
-      ...[...PAGES.map((p) => p.slug), 'footer', 'booking calendar'].flatMap((slug) =>
-        places.filter((x) => x.page === slug).map((x) => `| ${label[slug] ?? name(slug)} | ${x.claim} | “${x.words}” | ${x.found ?? 'by 23 October 2026 (commit 3d3382e)'} |`),
-      ),
-      '',
-      'Each kind of claim, its fix, and the pattern the facts check searches for, in every page\'s text, title, description and sharing tags and in the booking calendar\'s description, so none can return. `node scripts/verify/facts.mjs --self-test` runs each pattern against the words it was written for, and against the live pages as they were before the latest fixes (`scripts/verify/fixtures/live-2026-10-23/`).',
+      `**Claims beyond Nick's facts: ${facts.retiredClaims} left.** Every page was read against his facts (then three), and each claim found beyond them was removed or rewritten. The facts check searches every page's text, title, description and sharing tags for each kind of claim, with the pattern shown, so none can return:`,
       '',
       '| Claim | Fix | Pattern | Left |',
       '|---|---|---|---|',
@@ -547,6 +570,26 @@ out(
   '## Limits of these checks',
   '',
   ...LIMITS.map((f) => `- ${f}`),
+  '',
+);
+
+// The card every Markdown file in the repository carries (the list of file kinds' rule),
+// above the summary and counted from its rows: a row passes with a ✅ and no ❌.
+const summaryAt = lines.indexOf('## Summary');
+const summaryRows = [];
+for (let i = summaryAt + 4; i < lines.length && lines[i].startsWith('|'); i += 1) summaryRows.push(lines[i]);
+const failedRows = summaryRows.filter((r) => r.includes('❌')).length;
+const notRunRows = summaryRows.filter((r) => r.endsWith('| not run |')).length;
+const passedRows = summaryRows.filter((r) => r.includes('✅') && !r.includes('❌')).length;
+const countedRows = summaryRows.length - passedRows - failedRows - notRunRows;
+lines.splice(
+  summaryAt,
+  0,
+  '## About',
+  '',
+  "description: The report of the latest results the DeepRest website's checks left as JSON in `verification/`, written by `scripts/verify/report.mjs`.",
+  'aim: To show whether the site passes every check of its facts, titles, claims, booking calendar, layout, links, HTML and speed, with the evidence of each, before and after it is published.',
+  `numerical_result_summary: ${passedRows} of ${summaryRows.length} checks in the summary pass, ${failedRows} fail, ${notRunRows} not run${countedRows ? `, ${countedRows} counted with no pass mark` : ''}.`,
   '',
 );
 

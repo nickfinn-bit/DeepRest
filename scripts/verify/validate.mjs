@@ -5,7 +5,7 @@
 //
 // Known warning: checking files, the checker has no web origin for the page, so it
 // cannot match the Content Security Policy's 'self' and warns that the site's own
-// stylesheet and script are blocked. In a browser they are not: scripts/verify/calendly.mjs
+// stylesheet, script and images are blocked. In a browser they are not: scripts/verify/calendly.mjs
 // records every CSP violation, and finds none.
 //
 // With --live it first downloads every page, and the stylesheet, from the published site
@@ -61,7 +61,7 @@ const fileOf = (url) => {
   const full = decodeURIComponent(new URL(url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
   return slash(path.relative(DIST, full));
 };
-const KNOWN = /^Resource violates Content Security Policy \(meta tag\): external (stylesheet|script) .(\.\.\/)?assets\//;
+const KNOWN = /^Resource violates Content Security Policy \(meta tag\): (external stylesheet|external script|image) .(\.\.\/)?assets\//;
 const line = (m) => `${m.lastLine ?? '-'}: ${m.message}`;
 
 const results = files.map((file) => {

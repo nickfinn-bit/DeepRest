@@ -6,6 +6,12 @@
 //    postcodes, quotations and any other figures. Each figure must be on the list below
 //    of facts checked against the source given; anything else fails.
 //  - Scans the visible text and the page's title, description and sharing tags for
+//    protected professional titles, for clinical or medical claims, for the claims beyond
+//    Nick's facts that the site has retired (claims.mjs, RETIRED) and for any detail of his
+//    background he has not given (claims.mjs, BEYOND): there must be none.
+//  - Checks that the About page, his bio, states all eight of his facts in his words, and
+//    that its photograph is his LinkedIn picture at the size recorded in site.config.json.
+//  - Counts, on every page, the caveats he took off (claims.mjs, CAVEATS), and reports them.
 //    protected professional titles, for clinical or medical claims and for the claims beyond
 //    Nick's three facts that the site has retired (claims.mjs, RETIRED): there must be none.
 //  - Holds the description of Nick's Calendly event, which the booking calendar shows, to the
@@ -21,20 +27,41 @@ import path from 'node:path';
 import { listPlaceholders } from '../../src/lib/facts.mjs';
 import { describe, thirdParties as recorded } from '../../src/lib/third-parties.mjs';
 import { BASE, OUT, PAGES, ROOT, pageHtml, writeJson } from './common.mjs';
-import { CLINICAL, PROTECTED, RETIRED, findClaims, findRetired } from './claims.mjs';
+import { inWords } from '../../src/lib/ui.mjs';
+import { BEYOND, CAVEATS, CLINICAL, PROTECTED, RETIRED, STUDIED, findBeyond, findCaveats, findClaims, findRetired } from './claims.mjs';
 
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 const NICK = "Nick's own words, his order of 19 October 2026 (site.config.json, _sources)";
+
+// His eight facts, each as the words the About page must carry: the five of his background
+// (his order of 25 October 2026) and the three he gave first.
+const bg = config.mentor.background;
+const HIS_FACTS = [
+  { fact: 'He grew up in Hong Kong', words: `grew up in ${bg.grewUp}` },
+  { fact: 'He engaged with psychology and studied it', words: `engaged with ${bg.subject} and studied it` },
+  { fact: 'He went to Imperial, where he continued studying it', words: `went to ${bg.university}, where he continued studying it` },
+  { fact: 'He is going on to Cambridge to do an education and educational psychology degree', words: `is going on to ${bg.nextUniversity} to do ${bg.nextDegree}` },
+  { fact: 'His approach has always been practical: what exercises can we do to create a tangible improvement week on week?', words: `approach has always been ${bg.approach}: ${bg.approachQuestion}` },
+  { fact: 'Five years mentoring students and young adults', words: `mentored ${config.mentor.clientGroups} for ${inWords(config.mentor.years)} years` },
+  { fact: 'A 100% satisfaction rate across 23 clients', words: `${config.mentor.satisfaction} satisfaction rate across ${config.mentor.clients} clients` },
+  { fact: 'The first five sessions free, as a diagnostic', words: `first ${inWords(config.offer.freeSessions)} sessions are free, as a diagnostic` },
+];
+
+// The pixel size of a JPEG, from its frame header.
+function jpegSize(file) {
+  const b = fs.readFileSync(file);
+  for (let i = 2; i < b.length && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) {
+    const m = b[i + 1];
+    if ((m >= 0xc0 && m <= 0xc3) || (m >= 0xc5 && m <= 0xcb && m !== 0xc8)) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5), bytes: b.length };
+  }
+  return null;
+}
 
 // Every figure the site states, and where it was checked.
 const VERIFIED = [
   { text: config.mentor.satisfaction, source: `${NICK}: "a 100% satisfaction rate across 23 clients"` },
   { text: String(config.mentor.clients), source: `${NICK}: 23 clients` },
   { text: String(config.mentor.years), source: `${NICK}: five years of mentoring (shown as the figure 5 in the figures panel)` },
-  { text: '999', source: 'UK emergency number' },
-  { text: '111', source: 'NHS 111' },
-  { text: '116 123', source: 'Samaritans, https://www.samaritans.org/how-we-can-help/contact-samaritan/ (free, day or night, 365 days a year)' },
-  { text: '365', source: 'Samaritans page above: "365 days a year"' },
   { text: '0303 123 1113', source: 'ICO helpline, https://ico.org.uk/make-a-complaint/' },
   { text: '2018', source: 'Data Protection Act 2018 (UK statute)' },
   { text: '6(1)(a)', source: 'UK GDPR Article 6(1)(a), consent' },
@@ -164,6 +191,10 @@ for (const p of PAGES) {
   const everything = `${meta}\n${shown}`;
   const { protectedTitles, clinicalClaims } = findClaims(everything);
   const retired = findRetired(everything);
+  const beyond = findBeyond(everything);
+  const caveats = findCaveats(everything);
+  const flat = shown.replace(/\s+([,.:;?])/g, '$1');
+  const hisFacts = HIS_FACTS.filter((f) => flat.includes(f.words)).map((f) => f.fact);
 
   let text = everything;
   const flags = [];
@@ -193,8 +224,26 @@ for (const p of PAGES) {
     protectedTitles,
     clinicalClaims,
     retired,
+    beyond,
+    caveats,
+    hisFacts,
+    photo: p.slug === 'about' ? photoCheck(html) : undefined,
     headline: p.slug === 'home' ? headlineCheck(shown) : undefined,
   });
+}
+
+// His bio's photograph: the About page shows the files site.config.json names, and each file
+// has the pixel size recorded there (his LinkedIn picture, 800 and 400 pixels square).
+function photoCheck(html) {
+  const img = html.match(/<img class="profile-photo"[^>]*>/)?.[0] ?? '';
+  const files = [
+    { src: config.mentor.photo.src, width: config.mentor.photo.width, height: config.mentor.photo.height },
+    { src: config.mentor.photo.srcSmall, width: config.mentor.photo.smallWidth, height: config.mentor.photo.smallWidth },
+  ].map((f) => {
+    const size = jpegSize(path.join(ROOT, 'src', 'assets', f.src));
+    return { ...f, onPage: img.includes(`assets/${f.src}`), measured: size ? `${size.width}x${size.height}` : null, bytes: size?.bytes, pass: img.includes(`assets/${f.src}`) && size?.width === f.width && size?.height === f.height };
+  });
+  return { shown: Boolean(img), alt: img.match(/alt="([^"]*)"/)?.[1] ?? null, files, pass: Boolean(img) && files.every((f) => f.pass) };
 }
 
 // The Calendly event's description, which the booking calendar shows on the booking page and
@@ -260,6 +309,8 @@ const thirdParties = await thirdPartyCheck();
 
 const flagged = pages.filter((p) => p.flags.length);
 const home = pages.find((p) => p.page === 'home');
+const about = pages.find((p) => p.page === 'about');
+const hisFacts = HIS_FACTS.map((f) => ({ ...f, onAbout: about.hisFacts.includes(f.fact), pages: pages.filter((p) => p.hisFacts.includes(f.fact)).map((p) => p.page) }));
 const result = {
   placeholders: placeholders.length,
   placeholderKeys: placeholders.map((p) => p.key),
@@ -278,6 +329,13 @@ const result = {
     left: [...pages.flatMap((p) => p.retired.filter((x) => x.claim === r.claim).map((x) => `${p.page}: ${x.words}`)), ...calendar.retired.filter((x) => x.claim === r.claim).map((x) => `booking calendar: ${x.words}`)],
   })),
   calendar,
+  hisFacts: { onAbout: hisFacts.filter((f) => f.onAbout).length, of: HIS_FACTS.length, list: hisFacts },
+  beyondHisFacts: pages.reduce((n, p) => n + p.beyond.length, 0),
+  beyondList: BEYOND.map((b) => ({ claim: b.claim, pattern: String(b.re), left: pages.flatMap((p) => p.beyond.filter((x) => x.claim === b.claim).map((x) => `${p.page}: ${x.words}`)) })),
+  caveats: pages.reduce((n, p) => n + p.caveats.length, 0),
+  caveatPatterns: CAVEATS.map(String),
+  studiedPhrases: STUDIED.map(String),
+  photo: about.photo,
   thirdParties,
   headline: home.headline,
   verifiedFigures: [...VERIFIED, ...EMAILS],
@@ -292,6 +350,9 @@ result.pass =
   result.protectedTitles === 0 &&
   result.clinicalClaims === 0 &&
   result.retiredClaims === 0 &&
+  result.beyondHisFacts === 0 &&
+  result.hisFacts.onAbout === HIS_FACTS.length &&
+  about.photo.pass &&
   calendar.pass &&
   QUOTES.every((q) => q.seenInThisRun === true) &&
   thirdParties.pass &&
@@ -300,12 +361,16 @@ writeJson('facts.json', result);
 
 console.log(`Placeholders in site.config.json: ${placeholders.length}; missing from PLACEHOLDERS.md: ${missingFromList.length}; marks on pages not in config: ${unknownMarks.size}`);
 for (const p of pages) {
-  const bad = p.flags.length + p.protectedTitles.length + p.clinicalClaims.length + p.retired.length;
-  console.log(`${bad ? 'FAIL' : 'PASS'} ${p.page.padEnd(9)} placeholder marks ${String(p.placeholderMarks).padStart(3)}  unexplained facts ${p.flags.length}  protected titles ${p.protectedTitles.length}  clinical claims ${p.clinicalClaims.length}  retired claims ${p.retired.length}`);
-  for (const f of [...p.flags, ...p.protectedTitles.map((t) => `protected title: ${t}`), ...p.clinicalClaims.map((t) => `clinical claim: ${t}`), ...p.retired.map((r) => `retired claim (${r.claim}): ${r.words}`)]) console.log(`      ${f}`);
+  const bad = p.flags.length + p.protectedTitles.length + p.clinicalClaims.length + p.retired.length + p.beyond.length;
+  console.log(`${bad ? 'FAIL' : 'PASS'} ${p.page.padEnd(9)} placeholder marks ${String(p.placeholderMarks).padStart(3)}  unexplained facts ${p.flags.length}  protected titles ${p.protectedTitles.length}  clinical claims ${p.clinicalClaims.length}  retired claims ${p.retired.length}  beyond his facts ${p.beyond.length}  caveats ${p.caveats.length}  his facts ${p.hisFacts.length}/${HIS_FACTS.length}`);
+  for (const f of [...p.flags, ...p.protectedTitles.map((t) => `protected title: ${t}`), ...p.clinicalClaims.map((t) => `clinical claim: ${t}`), ...p.retired.map((r) => `retired claim (${r.claim}): ${r.words}`), ...p.beyond.map((r) => `beyond his facts (${r.claim}): ${r.words}`), ...p.caveats.map((t) => `caveat: ${t}`)]) console.log(`      ${f}`);
 }
 console.log(`\nHome page headline: ${JSON.stringify(home.headline)}`);
-console.log(`Invented or unverified facts: ${result.inventedFacts}. Protected titles: ${result.protectedTitles}. Clinical claims: ${result.clinicalClaims}. Retired claims (${RETIRED.length} kinds, ${RETIRED.reduce((n, r) => n + r.found.length, 0)} places found): ${result.retiredClaims} left.`);
+console.log(`${result.hisFacts.onAbout === HIS_FACTS.length ? 'PASS' : 'FAIL'} his facts on the About page: ${result.hisFacts.onAbout}/${HIS_FACTS.length}`);
+for (const f of hisFacts) console.log(`      ${f.onAbout ? 'present' : 'MISSING'}  ${f.fact}  (pages: ${f.pages.join(', ') || 'none'})`);
+console.log(`${about.photo.pass ? 'PASS' : 'FAIL'} his photograph on the About page: ${about.photo.files.map((f) => `${f.src} ${f.measured ?? 'unreadable'}${f.onPage ? '' : ' (not on the page)'}`).join(', ')}; alt "${about.photo.alt}"`);
+console.log(`Caveats taken off by his order (urgent-help signposting, "not therapy"), on all pages: ${result.caveats}`);
+console.log(`Invented or unverified facts: ${result.inventedFacts}. Protected titles: ${result.protectedTitles}. Clinical claims: ${result.clinicalClaims}. Retired claims (${RETIRED.length} kinds, ${RETIRED.reduce((n, r) => n + r.found.length, 0)} places found): ${result.retiredClaims} left. Details beyond his background (${BEYOND.length} kinds): ${result.beyondHisFacts}.`);
 if (!calendar.measured) console.log('FAIL booking calendar: verification/calendly.json has no reading of the booking flow; run scripts/verify/calendly.mjs first.');
 else {
   console.log(`${calendar.pass ? 'PASS' : 'FAIL'} booking calendar (Calendly event, read ${calendar.checked}): location "${calendar.location}"; description "${calendar.description}"`);

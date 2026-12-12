@@ -3,9 +3,12 @@
 
 // Titles that are protected in the UK, or that would present Nick as a clinician:
 // the HCPC's protected titles, the BPS's grades and "psychologist", "therapist" and
-// "counsellor" in every form. None may appear anywhere on the site.
+// "counsellor" in every form. None may appear anywhere on the site. "Psychology" is the
+// subject he studied, one of his facts: it may appear only in the phrases of his background
+// (STUDIED), and findClaims counts it anywhere else as a title.
 export const PROTECTED = [
-  /psycholog/i, // psychologist, psychology, psychological, practitioner psychologist and every HCPC psychologist title
+  /psycholog(?!y\b)/i, // psychologist, psychological, educational psychologist and every HCPC psychologist title
+  /psychotherap/i,
   /therapist/i, // arts, drama, music, occupational, speech and language therapist; psychotherapist
   /counsel+or/i,
   /\bcounsel+ing\b/i,
@@ -21,16 +24,71 @@ export const PROTECTED = [
 // "diagnosis" are not used.
 export const CLINICAL = [/\bclinic(al|ian|s)?\b/i, /\bcur(e|es|ed|ing)\b/i, /\btreat(s|ed|ing|ment|ments)?\b/i, /\bpatients?\b/i, /\bdiagnos(e|es|ed|is|ing)\b/i, /\bprescri/i, /\bdisorder/i, /\bsymptom/i];
 
-// Every match of the lists in a piece of text, with 40 characters either side.
+// The only phrases "psychology" may appear in: the subject Nick studied, in his own words
+// ("he engaged with psychology and studied it"; "an education and educational psychology degree").
+export const STUDIED = [/\bengaged with psychology and studied it\b/i, /\bstudied psychology\b/i, /\ban education and educational psychology degree\b/i];
+
+const everyMatch = (re) => new RegExp(re.source, `${re.flags.replace('g', '')}g`);
+
+// Every match of the lists in a piece of text, with 40 characters either side. "Psychology" is
+// looked for in the text with the phrases of his background blanked out, so only a use outside
+// them counts.
 export function findClaims(text) {
-  const find = (list) => list.flatMap((re) => [...text.matchAll(new RegExp(re.source, `${re.flags.replace('g', '')}g`))].map((m) => text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim()));
-  return { protectedTitles: find(PROTECTED), clinicalClaims: find(CLINICAL) };
+  const find = (list, t = text) => list.flatMap((re) => [...t.matchAll(everyMatch(re))].map((m) => text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim()));
+  const rest = STUDIED.reduce((t, re) => t.replace(everyMatch(re), (s) => ' '.repeat(s.length)), text);
+  return { protectedTitles: [...find(PROTECTED), ...find([/psychology/i], rest)], clinicalClaims: find(CLINICAL) };
 }
 
-// Claims the site made beyond Nick's three facts (five years mentoring students and young
+// Details of Nick's background that he has not given, in the forms a writer might add them to
+// his own words (he grew up in Hong Kong; studied psychology, and continued at Imperial; is going
+// on to Cambridge to do an education and educational psychology degree). None may appear: no
+// course title, college, year or grade beyond his (years are figures, which the facts check
+// already holds to its verified list).
+export const BEYOND = [
+  { claim: 'A course title or degree name', re: /\b(BSc|BA|MSc|MA|MEd|MPhil|PhD|DPhil|PsyD|EdD|PGCE|Tripos)\b|\bbachelor|\bmaster['’]?s\b|\bdoctora(te|l)\b|\bdegree in\b/ },
+  { claim: 'A grade or class of degree', re: /\bfirst[- ]class\b|\b[12]:[12]\b|\bdistinction\b|\bhonours\b|\bwith merit\b/i },
+  {
+    claim: 'A college, faculty or department',
+    re: /\b(Christ['’]s|Churchill|Clare|Corpus Christi|Darwin|Downing|Emmanuel|Fitzwilliam|Girton|Gonville|Caius|Homerton|Hughes Hall|Jesus|King['’]s|Lucy Cavendish|Magdalene|Murray Edwards|Newnham|Pembroke|Peterhouse|Queens['’]|Robinson|St Catharine['’]s|St Edmund['’]s|St John['’]s|Selwyn|Sidney Sussex|Trinity|Wolfson) College\b|\bHomerton\b|\bfaculty\b|\bdepartment of\b/i,
+  },
+  { claim: 'His studies in another tense or form', re: /\b(graduated|graduate|alumn(us|a|i)|studies at|is studying|studying at|student at|studied at|offer from|accepted (at|to|by)|admitted to)\b|\bat Cambridge\b|\bCambridge (student|graduate|alumn)/i },
+  // Worded as a person's credential, so the privacy policy's "certified US organisations" is not one.
+  { claim: 'A qualification, registration or training', re: /\b(qualified|accredited|certified|licensed) (as|in|to|mentor|coach|practitioner)\b|\bqualifications?\b|\baccreditation\b|\bcertificate (in|of)\b|\btrained (as|in)\b|\btraining in\b|\bregistered (with|as)\b/i },
+  { claim: 'Where he was born, his nationality or his languages', re: /\bborn\b|\bnationality\b|\bCantonese\b|\bMandarin\b|\bbilingual\b/i },
+  { claim: 'Another university or school', re: /\b(Oxford|LSE|UCL|Harvard|Stanford|Yale|Princeton|University of|school of)\b/i },
+];
+
+// Every detail beyond his background in a piece of text, with 40 characters either side.
+export function findBeyond(text) {
+  return BEYOND.flatMap((b) => [...text.matchAll(everyMatch(b.re))].map((m) => ({ claim: b.claim, words: text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim() })));
+}
+
+// The caveats Nick took off every page by his order of 25 October 2026, until he writes his
+// own: the urgent-help signposting (999, NHS 111, Samaritans 116 123, "not an emergency service")
+// and every "mentoring is not therapy" line. Counted on every page and reported, not failed,
+// so his own caveats can return; the privacy and cookie pages' legal text matches none of them.
+export const CAVEATS = [
+  /\bSamaritans\b/i,
+  /\bNHS\b/,
+  /\b999\b/,
+  /\b116 ?123\b/,
+  /\bA&E\b/,
+  /\bemergenc(y|ies)\b/i,
+  /\burgent(ly)?\b/i,
+  /\btherapy\b/i,
+  /\bmedical care\b/i,
+  /\bhealth professional\b/i,
+  /\bGP\b/,
+];
+
+export function findCaveats(text) {
+  return CAVEATS.flatMap((re) => [...text.matchAll(everyMatch(re))].map((m) => text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).trim()));
+}
+
+// Claims the site made beyond Nick's facts (then three: five years mentoring students and young
 // adults; a 100% satisfaction rate across 23 clients; the first five sessions free, as a
 // diagnostic), found when every page was read against them, each with where it was and what
-// replaced it. The pattern matches the claim in any wording close to the one removed, and in
+// replaces it now. The pattern matches the claim in any wording close to the one removed, and in
 // the rewordings most likely to bring it back: none may come back. A pattern marked "in one
 // sentence" looks only within a sentence, which ends at a full stop, question or exclamation
 // mark, or the end of a block. Entries 10 and 11 are privacy statements that measuring the
@@ -82,7 +140,7 @@ export const RETIRED = [
       ['home', 'He is young, and that has played to his advantage'],
       ['about', 'He is young, and that has played to his advantage.'],
     ],
-    fix: 'Heading “Five years of mentoring”, over the three facts.',
+    fix: 'Heading “Five years of mentoring”, over his three figures.',
     re: /\bhe is young\b|\byoung, and\b|\badvantage\b|\bbeing young\b|\b(his|Nick’s|Nick's) (youth|age)\b|\bclose (to you )?in age\b/i,
   },
   {
@@ -109,7 +167,7 @@ export const RETIRED = [
       ['faq', 'No. Mentoring is practical, one-to-one support.'],
       ['contact', 'There will be time to talk when you meet.', '27 October 2026'],
     ],
-    fix: '“Mentoring, not therapy”: mentoring is not therapy or medical care. How sessions are held is listed under _dropped in site.config.json; the contact page’s line about talking when you meet is removed.',
+    fix: 'Removed. How sessions are held is listed under _dropped in site.config.json; the pages give only his approach, in his words: “His approach has always been practical: what exercises can we do to create a tangible improvement week on week?” The contact page’s line about talking when you meet is removed.',
     re: /\bone-to-one\b|\bon your side\b|\bpractical(,)? (one-to-one )?support\b|\btime to talk\b|\bwhen you meet\b/i,
   },
   {
@@ -141,7 +199,7 @@ export const RETIRED = [
       ['about', 'He is not a medical or mental health professional'],
       ['faq', 'Nick is not a medical or mental health professional.'],
     ],
-    fix: '“Nick is a mentor, and mentoring is not therapy or medical care.” His background is not one of his facts.',
+    fix: 'Removed. His background is given only in his own words (Hong Kong; psychology; Imperial; going on to Cambridge), and BEYOND bars any detail he has not given.',
     re: /\bmental health professional\b|\b(qualified|qualifications?|accredited|accreditation|trained (in|as)|training in|degree in|years of experience)\b/i,
   },
   {
