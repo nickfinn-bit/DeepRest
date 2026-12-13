@@ -1,35 +1,31 @@
-import { emailLink } from '../lib/layout.mjs';
-import { action, approach, capitalise, inWords, pageHead, row } from '../lib/ui.mjs';
+import { action, pageHead, row } from '../lib/ui.mjs';
 
+// The words are in site.copy.json (section "mentoring").
 export default {
   slug: 'mentoring',
   name: 'Mentoring',
-  title: () => 'Mentoring | DeepRest',
-  description: ({ F }) =>
-    `Tech-addiction mentoring with ${F.plain('mentor.name')}. He has mentored ${F.plain('mentor.clientGroups')} for ${inWords(F.value('mentor.years'))} years, and your first ${inWords(F.value('offer.freeSessions'))} sessions are free, as a diagnostic.`,
+  title: ({ C }) => C.plain('mentoring.title'),
+  description: ({ C }) => C.plain('mentoring.description'),
   main: (ctx) => {
-    const { F, href } = ctx;
-    const nick = F.text('mentor.firstName');
-    const free = inWords(F.value('offer.freeSessions'));
+    const { C, href } = ctx;
     return `
 ${pageHead({
-  title: 'Mentoring at DeepRest',
-  lead: `Tech-addiction mentoring with ${F.text('mentor.name')}. Your first ${free} sessions are free, as&nbsp;a diagnostic.`,
+  title: C.text('mentoring.heading'),
+  lead: C('mentoring.lead'),
 })}
 
 <div class="container rows">
 ${row({
   id: 'approach-title',
-  title: 'How he works',
-  body: `<p class="statement">${approach(ctx)}</p>
-    <p class="more"><a href="${href('about')}">About ${nick}</a></p>`,
+  title: C.text('mentoring.s1.title'),
+  body: `<p class="statement">${C('mentoring.s1.text')}</p>
+    <p class="more"><a href="${href('about')}">${C.text('mentoring.s1.link')}</a></p>`,
 })}
 ${row({
   id: 'free-title',
-  title: `${capitalise(free)} free sessions to start`,
-  body: `<p>Each session is booked separately in the <a href="${href('book')}">booking calendar</a>, which shows how long it lasts and how you will meet. Your confirmation email has the details, and links to move or cancel the session.</p>
-    <p>If you have a question before you book, email ${emailLink(F)}.</p>
-    ${action(ctx, `<a class="more" href="${href('book')}#all-five">How to book all ${free}</a>`)}`,
+  title: C.text('mentoring.s2.title'),
+  body: `${C.paras('mentoring.s2.text')}
+    ${action(ctx, `<a class="more" href="${href('book')}#all-five">${C.text('mentoring.s2.link')}</a>`)}`,
 })}
 </div>`;
   },

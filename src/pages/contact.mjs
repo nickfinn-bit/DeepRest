@@ -1,40 +1,39 @@
 import { emailLink } from '../lib/layout.mjs';
-import { inWords, pageHead, row } from '../lib/ui.mjs';
+import { pageHead, row } from '../lib/ui.mjs';
 
 // Plain contact: the address set large under a plain label, the booking page, and a note on
-// writing. No form.
+// writing. No form. The words are in site.copy.json (section "contact"); the address is the
+// practice's, from site.config.json.
 export default {
   slug: 'contact',
   name: 'Contact',
-  title: () => 'Contact | DeepRest',
-  description: ({ F }) => `How to contact DeepRest and ${F.plain('mentor.name')} by email, or book a free session online.`,
+  title: ({ C }) => C.plain('contact.title'),
+  description: ({ C }) => C.plain('contact.description'),
   main: (ctx) => {
-    const { F, href } = ctx;
-    const nick = F.text('mentor.firstName');
+    const { C, F, href } = ctx;
     return `
 ${pageHead({
-  title: 'Get in touch',
-  lead: `Questions before you book? You’re welcome to email ${nick}.`,
+  title: C.text('contact.heading'),
+  lead: C('contact.lead'),
 })}
 
 <div class="container rows">
 ${row({
   id: 'email-title',
-  title: 'Email',
+  title: C.text('contact.s1.title'),
   body: `<p class="address">${emailLink(F)}</p>
-    <p>Emails to this address go to ${nick}.</p>`,
+    ${C.paras('contact.s1.text')}`,
 })}
 ${row({
   id: 'writing-title',
-  title: 'When you write',
-  body: `<p>Ordinary email is not encrypted from end to end, so please keep your first message short and leave out detailed personal or health information.</p>
-    <p>The <a href="${href('privacy')}">privacy policy</a> explains how your messages are handled.</p>`,
+  title: C.text('contact.s2.title'),
+  body: C.paras('contact.s2.text'),
 })}
 ${row({
   id: 'book-title',
-  title: 'Free sessions',
-  body: `<p>Your first ${inWords(F.value('offer.freeSessions'))} sessions are free, as&nbsp;a diagnostic.</p>
-    <p class="more"><a href="${href('book')}">Booking calendar</a></p>`,
+  title: C.text('contact.s3.title'),
+  body: `${C.paras('contact.s3.text')}
+    <p class="more"><a href="${href('book')}">${C.text('contact.s3.link')}</a></p>`,
 })}
 </div>`;
   },
