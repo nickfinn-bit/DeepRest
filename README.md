@@ -4,21 +4,44 @@ The website of DeepRest, Nick Finnemore's tech-addiction mentoring practice for 
 
 ## About
 
-description: How the DeepRest website is built, checked and published, and where its facts and design specs are kept.
+description: How the DeepRest website is built, checked and published, where its words, facts and design specs are kept, and how Nick's edits in the Google Doc reach the live site.
 aim: To let anyone working on the site build, verify and publish it without breaking its rules on facts, titles and claims.
-numerical_result_summary: 9 pages (8 plus an error page); 6 commands to install, build, serve and check the site; 3 devDependencies, all for checking; 2 design documents.
+numerical_result_summary: 9 pages (8 plus an error page); 99 blocks of words in site.copy.json, edited in 1 Google Doc; 3 devDependencies, all for checking; 2 design documents.
 
 ## Facts
 
-Every fact the site states lives in `site.config.json`, with where it came from under `_sources`. Facts that are not known are left off the pages and listed under `_dropped`; `npm run build` copies that list, and the wording Nick should check, into [PLACEHOLDERS.md](PLACEHOLDERS.md).
+Every fact the site states is recorded in `site.config.json`, with where it came from under `_sources`; the words that state them are in `site.copy.json` (Website text, below). Facts that are not known are left off the pages and listed under `_dropped`; `npm run build` copies that list, and the wording Nick should check, into [PLACEHOLDERS.md](PLACEHOLDERS.md).
 
 Nick is a mentor: the site never calls him a psychologist, therapist or counsellor, uses no HCPC or BPS title, and makes no clinical claim. That he studied psychology is a fact, not a title: "psychology" may appear only in the phrases of his background as he gave it. `npm run verify:facts` checks every page for these, for any detail of his background beyond his own words, and for any figure without a recorded source.
+
+## Website text
+
+Every word the pages show is in `site.copy.json`, page by page; the page modules hold only the structure. The privacy policy and cookie notice are the exceptions: their words stay in `privacy.mjs` and `cookies.mjs`, written from the measured services.
+
+Nick edits the words in the Google Doc "DeepRest website text", in the DeepestRest folder of his own Google Drive. It has one table per page: where each piece sits on the left, the words on the right. The Doc's id, its folder and the path of the Google token (his account, Drive and Docs scopes) are in `.private/copy-doc.json`, which is not published. `scripts/copy-doc.mjs` compares each block three ways: the Doc, `site.copy.json`, and the words as last synced. A block he did not change keeps its markup exactly. A changed block is rebuilt from the Doc: links to deepestrest.com become the site's own links, and straight quotes become curly. The old block's non-breaking spaces, no-wrap spans and link classes are kept where their words survive.
+
+When he asks to push the website text:
+
+```sh
+node scripts/copy-doc.mjs status    # what he changed, block by block (changes nothing)
+node scripts/copy-doc.mjs pull      # writes his edits into site.copy.json
+npm run build
+node scripts/verify/facts.mjs; node scripts/verify/typography.mjs; node scripts/verify/validate.mjs; node scripts/verify/links.mjs; node scripts/verify/publish-ready.mjs
+node scripts/publish-web.mjs --message="Website text from Nick's Doc"   # Publishing, below
+node scripts/copy-doc.mjs write     # the Doc shows the words as published (curly quotes and the like)
+```
+
+- His words are his own: publish them as he wrote them. If the facts check flags a figure he changed, record it in `site.config.json` with the Doc and the date as its source. If it flags a protected title or a clinical claim, ask him before publishing.
+- A block that takes one line or one paragraph refuses more; `pull` reports it, and the rest are still pulled. A block holding suggested changes not yet accepted or rejected, or a chip (person, date, link), is reported and not read. So are words typed outside the tables, and a changed label or page heading.
+- To change words yourself, edit `site.copy.json`, then run `copy-doc.mjs write` so the Doc shows them. `write` refuses while the Doc holds edits not yet pulled, conflicts or problems, as rewriting would lose them. `--force` overrides that.
+- The build stops on a key the pages ask for that the file lacks, and on any block no page shows.
+- New sections or pages, the layout, the photograph, the email address and the booking link are changed in the code and `site.config.json`, not in the Doc.
 
 ## Designs
 
 [docs/DESIGN-VERSIONS.md](docs/DESIGN-VERSIONS.md) sets out three designs for the whole site, each drawn from the sites of leading psychologists and practices, for Nick to choose from. Each is built on a branch of its own and previewed at an unlinked `noindex` path; the live pages stay as they are until he picks one.
 
-[docs/DESIGN-NY.md](docs/DESIGN-NY.md) is the design now built in `src/`, drawn from the sites of four famed New York psychotherapists (Perel, Guralnik, Winch, Epstein) at Nick's request of 5 December 2026. It is not published until it has been reviewed.
+[docs/DESIGN-NY.md](docs/DESIGN-NY.md) is the design built in `src/`, drawn from the sites of four famed New York psychotherapists (Perel, Guralnik, Winch, Epstein) at Nick's request of 5 December 2026. Of its four studies at /designs/, Nick chose the Esther Perel style on 13 December 2026. It is live, laid over the New York design by `data-design="perel"` on every page, with its rules at the end of `site.css` and its sans, Albert Sans (OFL), in `src/assets/fonts/`.
 
 ## Building and checking
 
@@ -50,9 +73,10 @@ The calendar is a Calendly account in Nick's name (Google sign-in), event "Free 
 
 ## Code map
 
-- `src/pages/*.mjs`: one module per page (title, description, content); `src/pages/index.mjs` lists them in order. `not-found.mjs` is 404.html.
+- `site.copy.json`: every word of the pages, read through `src/lib/copy.mjs` (`C(key)` one paragraph, `C.text`, `C.plain`, `C.paras`; `@slug` links resolved per page; external links get their icon). `scripts/copy-doc.mjs`: the Google Doc (Website text).
+- `src/pages/*.mjs`: one module per page (structure; its words from `site.copy.json`); `src/pages/index.mjs` lists them in order. `not-found.mjs` is 404.html.
 - `src/lib/layout.mjs`: head, header, footer and Calendly consent dialog; `src/lib/facts.mjs`: reads facts (`F.text`, `F.list`, `F.paras`, `F.plain`, `F.value`) and records where any placeholder appears; `src/lib/ui.mjs`: shared blocks (page head, rows, the closing row, booking steps, `inWords`); `src/lib/icons.mjs`: the one inline icon, the external-link mark.
-- `src/assets/`: `css/site.css` (mobile first; breakpoints 30rem, 48rem, 60rem, 68rem), `js/site.js` (menu, Calendly loading), the self-hosted Source Serif 4 heading font (OFL), favicon and touch icon.
+- `src/assets/`: `css/site.css` (mobile first; breakpoints 30rem, 48rem, 60rem, 68rem; the Perel layer at the end), `js/site.js` (menu, Calendly loading), the self-hosted Source Serif 4 heading font and Albert Sans text font (both OFL), favicon and touch icon.
 - `src/data/calendly-third-parties.json`: the outside hosts, cookies and stored items the booking calendar loaded, up to its details form, with Calendly's banner declined and accepted, when last measured locally (`scripts/verify/calendly.mjs`); `src/lib/third-parties.mjs` identifies and describes each.
 - `src/lib/review-notes.mjs`: wording beyond Nick's own words that he should confirm, listed at the end of PLACEHOLDERS.md.
 - The Content Security Policy is a meta tag built in `scripts/build.mjs`: a new outside resource must be allowed there, and the inline head script's hash is computed at build time.
@@ -61,5 +85,7 @@ The calendar is a Calendly account in Nick's name (Google sign-in), event "Free 
 ## Publishing
 
 Publishing is done by hand: Actions > **Publish to GitHub Pages** > Run workflow, on `main`. The workflow runs `npm run build:strict`, which refuses to build while any placeholder remains, and deploys `dist/` to GitHub Pages, which serves it on deepestrest.com (Settings > Pages: source GitHub Actions, custom domain deepestrest.com, HTTPS enforced).
+
+From the laptop, which does not use git, `node scripts/publish-web.mjs` does it all. It uploads every file that differs from `main`, one commit per folder, through GitHub's "Upload files" page in the owner's Chrome signed in to GitHub (port 9222). It then runs the workflow there, waits for it, and checks the live pages against `dist/` with `live.mjs`. `--dry-run` lists what differs, and `verification/` goes up only with `--with-verification`. Files on GitHub that are not here are listed, never deleted. Signing in to GitHub is the owner's step.
 
 The domain's DNS is on Nick's Cloudflare account, not proxied: the apex points at GitHub Pages' addresses and `www` at `nickfinn-bit.github.io`. Mail to hello@deepestrest.com is forwarded to Nick by Cloudflare Email Routing.

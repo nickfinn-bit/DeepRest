@@ -1,0 +1,586 @@
+{
+  "_readme": [
+    "Every word the site's pages show, page by page, in the order the Google Doc \"DeepRest website text\" shows them. Nick edits the words in the Doc; `node scripts/copy-doc.mjs pull` writes his edits here, and the build reads them from here. README.md, Website text, says how.",
+    "A block holds \"text\" (plain text, for headings, buttons, links' words, titles and descriptions), \"html\" (one paragraph with links and inline markup) or \"paras\" (paragraphs, each as \"html\"). In links, \"@slug\" is a page of this site (\"@book#all-five\" is the booking page's \"all-five\" section; \"@\" alone is the home page); any other https link is shown as an external link with its icon.",
+    "The facts these words state are recorded, with their sources, in site.config.json: a figure Nick changes in the Doc is his own word, and is recorded there too (npm run verify:facts lists any figure that is not)."
+  ],
+  "sections": [
+    {
+      "id": "home",
+      "name": "Home",
+      "page": "",
+      "blocks": [
+        {
+          "key": "name",
+          "label": "Main heading (his name, over the portrait)",
+          "text": "Nick Finnemore"
+        },
+        {
+          "key": "lead",
+          "label": "Line under his name",
+          "html": "<span class=\"lead-line\"><span class=\"nowrap\">Tech-addiction</span> mentoring at DeepRest.</span> <span class=\"lead-line\">Take back your time from tech.</span>"
+        },
+        {
+          "key": "s1.title",
+          "label": "Section 1: heading",
+          "text": "His record"
+        },
+        {
+          "key": "s1.text",
+          "label": "Section 1: text",
+          "html": "Nick has mentored students and young adults for five years, with a 100% satisfaction rate across 23 clients."
+        },
+        {
+          "key": "s1.link",
+          "label": "Section 1: link to the About page",
+          "text": "About Nick"
+        },
+        {
+          "key": "s2.title",
+          "label": "Section 2: heading",
+          "text": "Free sessions"
+        },
+        {
+          "key": "s2.text",
+          "label": "Section 2: text",
+          "html": "Your first five sessions are free, as&nbsp;a diagnostic."
+        },
+        {
+          "key": "s2.link",
+          "label": "Section 2: link beside the button, to booking all five",
+          "text": "How to book all five"
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "DeepRest: tech-addiction mentoring with Nick Finnemore"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "DeepRest is Nick Finnemore’s tech-addiction mentoring practice. He has mentored students and young adults for five years, with a 100% satisfaction rate across 23 clients. Your first five sessions are free."
+        }
+      ]
+    },
+    {
+      "id": "mentoring",
+      "name": "Mentoring",
+      "page": "mentoring",
+      "blocks": [
+        {
+          "key": "heading",
+          "label": "Main heading",
+          "text": "Mentoring at DeepRest"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "Tech-addiction mentoring with Nick Finnemore. Your first five sessions are free, as&nbsp;a diagnostic."
+        },
+        {
+          "key": "s1.title",
+          "label": "Section 1: heading",
+          "text": "How he works"
+        },
+        {
+          "key": "s1.text",
+          "label": "Section 1: text",
+          "html": "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?"
+        },
+        {
+          "key": "s1.link",
+          "label": "Section 1: link to the About page",
+          "text": "About Nick"
+        },
+        {
+          "key": "s2.title",
+          "label": "Section 2: heading",
+          "text": "Five free sessions to start"
+        },
+        {
+          "key": "s2.text",
+          "label": "Section 2: text",
+          "paras": [
+            "Each session is booked separately in the <a href=\"@book\">booking calendar</a>, which shows how long it lasts and how you will meet. Your confirmation email has the details, and links to move or cancel the session.",
+            "If you have a question before you book, email <a href=\"mailto:hello@deepestrest.com\">hello@deepestrest.com</a>."
+          ]
+        },
+        {
+          "key": "s2.link",
+          "label": "Section 2: link beside the button, to booking all five",
+          "text": "How to book all five"
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "Mentoring | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "Tech-addiction mentoring with Nick Finnemore. He has mentored students and young adults for five years, and your first five sessions are free, as a diagnostic."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "name": "About Nick",
+      "page": "about",
+      "blocks": [
+        {
+          "key": "name",
+          "label": "Main heading (beside his photograph)",
+          "text": "Nick Finnemore"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "The mentor behind DeepRest."
+        },
+        {
+          "key": "bio",
+          "label": "About him",
+          "paras": [
+            "Nick grew up in Hong Kong. He engaged with psychology and studied it, and went to Imperial, where he continued studying it. He is going on to Cambridge to do an education and educational psychology degree. Nick has mentored students and young adults for five years, with a 100% satisfaction rate across 23 clients. DeepRest is his own <span class=\"nowrap\">tech-addiction</span> mentoring practice. His approach has always been practical: what exercises can we do to create a tangible improvement week on week?"
+          ]
+        },
+        {
+          "key": "s1.title",
+          "label": "Last section: heading",
+          "text": "Free sessions"
+        },
+        {
+          "key": "s1.text",
+          "label": "Last section: text",
+          "html": "Your first five sessions are free, as&nbsp;a diagnostic."
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "About Nick Finnemore | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "Nick Finnemore grew up in Hong Kong and studied psychology. He has mentored students and young adults for five years, with a 100% satisfaction rate across 23 clients."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "name": "Questions",
+      "page": "faq",
+      "blocks": [
+        {
+          "key": "heading",
+          "label": "Main heading",
+          "text": "Questions and answers"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "If your question isn’t answered here, you’re welcome to <a href=\"@contact\">get in touch</a>."
+        },
+        {
+          "key": "free.q",
+          "label": "Question 1",
+          "text": "Are the first five sessions really free?"
+        },
+        {
+          "key": "free.a",
+          "label": "Answer 1",
+          "paras": [
+            "Yes. Your first five sessions are free, as&nbsp;a diagnostic. There is nothing to pay for them."
+          ]
+        },
+        {
+          "key": "nick.q",
+          "label": "Question 2",
+          "text": "Who is Nick?"
+        },
+        {
+          "key": "nick.a",
+          "label": "Answer 2",
+          "paras": [
+            "Nick Finnemore is the mentor behind DeepRest. He has mentored students and young adults for five years, with a 100% satisfaction rate across 23 clients.",
+            "Nick grew up in Hong Kong. He engaged with psychology and studied it, and went to Imperial, where he continued studying it. He is going on to Cambridge to do an education and educational psychology degree."
+          ]
+        },
+        {
+          "key": "nick.link",
+          "label": "Answer 2: link to the About page",
+          "text": "More about Nick"
+        },
+        {
+          "key": "approach.q",
+          "label": "Question 3",
+          "text": "What is Nick’s approach?"
+        },
+        {
+          "key": "approach.a",
+          "label": "Answer 3",
+          "paras": [
+            "His approach has always been practical: what exercises can we do to create a tangible improvement week on week?"
+          ]
+        },
+        {
+          "key": "book.q",
+          "label": "Question 4",
+          "text": "How do I book?"
+        },
+        {
+          "key": "book.a",
+          "label": "Answer 4",
+          "paras": [
+            "Choose a day and time in the <a href=\"@book\">booking calendar</a>, and confirm it with your name and email address. Calendly books one session at a time, so you book each of your five free sessions separately: the booking page explains <a href=\"@book#all-five\">how to book all five</a>. The calendar shows how long a session lasts and how you will meet, and your confirmation email has the details.",
+            "The calendar is provided by Calendly and loads only once you agree to it. Calendly then sets cookies on your device and connects to services it uses, such as Google reCAPTCHA and Stripe. The <a href=\"@cookies#calendly\">cookie notice</a> lists what is loaded."
+          ]
+        },
+        {
+          "key": "cancel.q",
+          "label": "Question 5",
+          "text": "Can I cancel or move a session?"
+        },
+        {
+          "key": "cancel.a",
+          "label": "Answer 5",
+          "paras": [
+            "Yes. Your confirmation email from Calendly has links to cancel the session or move it to another time."
+          ]
+        },
+        {
+          "key": "data.q",
+          "label": "Question 6",
+          "text": "What happens to the details I give?"
+        },
+        {
+          "key": "data.a",
+          "label": "Answer 6",
+          "paras": [
+            "Bookings are made through Calendly, which holds your booking details for DeepRest. The <a href=\"@privacy\">privacy policy</a> explains what is collected and why, and how to ask about it: write to <a href=\"mailto:hello@deepestrest.com\">hello@deepestrest.com</a>."
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "Questions and answers | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "Answers to questions about mentoring at DeepRest: the five free sessions, Nick’s approach, booking all five and cancelling."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "page": "contact",
+      "blocks": [
+        {
+          "key": "heading",
+          "label": "Main heading",
+          "text": "Get in touch"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "Questions before you book? You’re welcome to email Nick."
+        },
+        {
+          "key": "s1.title",
+          "label": "Section 1: heading (the email address follows it)",
+          "text": "Email"
+        },
+        {
+          "key": "s1.text",
+          "label": "Section 1: text under the address",
+          "paras": [
+            "Emails to this address go to Nick."
+          ]
+        },
+        {
+          "key": "s2.title",
+          "label": "Section 2: heading",
+          "text": "When you write"
+        },
+        {
+          "key": "s2.text",
+          "label": "Section 2: text",
+          "paras": [
+            "Ordinary email is not encrypted from end to end, so please keep your first message short and leave out detailed personal or health information.",
+            "The <a href=\"@privacy\">privacy policy</a> explains how your messages are handled."
+          ]
+        },
+        {
+          "key": "s3.title",
+          "label": "Section 3: heading",
+          "text": "Free sessions"
+        },
+        {
+          "key": "s3.text",
+          "label": "Section 3: text",
+          "paras": [
+            "Your first five sessions are free, as&nbsp;a diagnostic."
+          ]
+        },
+        {
+          "key": "s3.link",
+          "label": "Section 3: link to the booking page",
+          "text": "Booking calendar"
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "Contact | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "How to contact DeepRest and Nick Finnemore by email, or book a free session online."
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Book a free session",
+      "page": "book",
+      "blocks": [
+        {
+          "key": "heading",
+          "label": "Main heading",
+          "text": "Book a free session"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "Your first five sessions are free, as&nbsp;a diagnostic. Calendly books them one at a time: choose a day and time for the first below."
+        },
+        {
+          "key": "gate.title",
+          "label": "Before the calendar is shown: heading",
+          "text": "Showing the calendar"
+        },
+        {
+          "key": "gate.text",
+          "label": "Before the calendar is shown: text",
+          "html": "The calendar is provided by Calendly. Once shown, it sets cookies on your device and connects to services Calendly uses, such as Google reCAPTCHA and Stripe. Nothing is loaded until you choose to show it. <a class=\"nowrap\" href=\"@cookies#calendly\">See what is loaded</a>."
+        },
+        {
+          "key": "gate.button",
+          "label": "Before the calendar is shown: button",
+          "text": "Show the booking calendar"
+        },
+        {
+          "key": "gate.nojs",
+          "label": "Shown instead of the button when the browser runs no JavaScript",
+          "html": "Your browser isn’t running JavaScript, so the calendar can’t be shown on this page."
+        },
+        {
+          "key": "gate.alt",
+          "label": "Before the calendar is shown: last line",
+          "html": "You can also <a href=\"https://calendly.com/nicholas-finnemore/free-diagnostic\">book on Calendly’s website</a>."
+        },
+        {
+          "key": "loading",
+          "label": "While the calendar loads",
+          "text": "Loading the booking calendar…"
+        },
+        {
+          "key": "next.text",
+          "label": "Under the calendar, after a booking: text",
+          "html": "Booked a session? Book the next of your five free sessions here."
+        },
+        {
+          "key": "next.button",
+          "label": "Under the calendar, after a booking: button",
+          "text": "Book another session"
+        },
+        {
+          "key": "steps.title",
+          "label": "Section 1: heading",
+          "text": "Booking all five free sessions"
+        },
+        {
+          "key": "step1.title",
+          "label": "Section 1, step 1: heading",
+          "text": "Book your first session"
+        },
+        {
+          "key": "step1.text",
+          "label": "Section 1, step 1: text",
+          "html": "Choose a day and time in the booking calendar, then confirm it with your name and email address. Calendly emails you a confirmation."
+        },
+        {
+          "key": "step2.title",
+          "label": "Section 1, step 2: heading",
+          "text": "Book the next one"
+        },
+        {
+          "key": "step2.text",
+          "label": "Section 1, step 2: text",
+          "html": "Calendly books one session at a time. Once it has confirmed a session, choose “Book another session” under the calendar, or open this page again, and pick your next time."
+        },
+        {
+          "key": "step3.title",
+          "label": "Section 1, step 3: heading",
+          "text": "Repeat until all five are booked"
+        },
+        {
+          "key": "step3.text",
+          "label": "Section 1, step 3: text",
+          "html": "Each session has its own confirmation email, with links to move or cancel it."
+        },
+        {
+          "key": "s2.title",
+          "label": "Section 2: heading",
+          "text": "Changes and questions"
+        },
+        {
+          "key": "cancel.title",
+          "label": "Section 2, first part: heading",
+          "text": "Cancelling or moving"
+        },
+        {
+          "key": "cancel.text",
+          "label": "Section 2, first part: text",
+          "html": "Your confirmation email from Calendly has links to cancel the session or move it to another time."
+        },
+        {
+          "key": "notime.title",
+          "label": "Section 2, second part: heading",
+          "text": "No suitable time?"
+        },
+        {
+          "key": "notime.text",
+          "label": "Section 2, second part: text",
+          "html": "If none of the times suit you, or you would like to ask something first, email <a href=\"mailto:hello@deepestrest.com\">hello@deepestrest.com</a>."
+        },
+        {
+          "key": "title",
+          "label": "Title in search results and the browser tab",
+          "text": "Book a free session | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description in search results and link previews",
+          "text": "Book a mentoring session with Nick Finnemore online. Your first five sessions are free, as a diagnostic."
+        }
+      ]
+    },
+    {
+      "id": "notfound",
+      "name": "Page not found",
+      "page": "404",
+      "blocks": [
+        {
+          "key": "heading",
+          "label": "Main heading",
+          "text": "Page not found"
+        },
+        {
+          "key": "lead",
+          "label": "Line under the heading",
+          "html": "The page you were looking for isn’t here. It may have moved, or the address may be mistyped."
+        },
+        {
+          "key": "home",
+          "label": "First link (the other links use the menu's words)",
+          "text": "Home page"
+        },
+        {
+          "key": "title",
+          "label": "Title in the browser tab",
+          "text": "Page not found | DeepRest"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "text": "The page you were looking for is not on the DeepRest website."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "name": "On every page",
+      "page": "",
+      "blocks": [
+        {
+          "key": "nav.mentoring",
+          "label": "Menu: link to Mentoring",
+          "text": "Mentoring"
+        },
+        {
+          "key": "nav.about",
+          "label": "Menu: link to About",
+          "text": "About Nick"
+        },
+        {
+          "key": "nav.faq",
+          "label": "Menu: link to Questions",
+          "text": "Questions"
+        },
+        {
+          "key": "nav.contact",
+          "label": "Menu: link to Contact",
+          "text": "Contact"
+        },
+        {
+          "key": "menu",
+          "label": "Menu button (on narrow screens)",
+          "text": "Menu"
+        },
+        {
+          "key": "book",
+          "label": "Booking button, and the footer's link to the booking page (on phones the header button shows only its first word)",
+          "text": "Book a free session"
+        },
+        {
+          "key": "askFirst",
+          "label": "Link beside the booking button at the end of a page",
+          "text": "Ask a question first"
+        },
+        {
+          "key": "footer.line",
+          "label": "Footer: line under the name",
+          "html": "Tech-addiction mentoring with <span class=\"nowrap\">Nick Finnemore</span>."
+        },
+        {
+          "key": "footer.privacy",
+          "label": "Footer: link to the privacy policy",
+          "text": "Privacy"
+        },
+        {
+          "key": "footer.cookies",
+          "label": "Footer: link to the cookie notice",
+          "text": "Cookies"
+        },
+        {
+          "key": "dialog.title",
+          "label": "Booking pop-up: heading",
+          "text": "Booking opens Calendly"
+        },
+        {
+          "key": "dialog.text",
+          "label": "Booking pop-up: text",
+          "html": "DeepRest’s sessions are booked through Calendly. If you continue, Calendly’s booking calendar opens; it sets cookies on your device and connects to services Calendly uses, such as Google reCAPTCHA and Stripe. <a class=\"nowrap\" href=\"@cookies#calendly\">See what is loaded</a>."
+        },
+        {
+          "key": "dialog.continue",
+          "label": "Booking pop-up: button to continue",
+          "text": "Continue to booking"
+        },
+        {
+          "key": "dialog.cancel",
+          "label": "Booking pop-up: button to go back",
+          "text": "Not now"
+        },
+        {
+          "key": "skip",
+          "label": "Skip link (shown only to keyboard users)",
+          "text": "Skip to main content"
+        }
+      ]
+    }
+  ]
+}
