@@ -1,10 +1,12 @@
 // Builds the static site into dist/ from site.config.json and src/.
 //   node scripts/build.mjs           build, marking placeholders, and regenerate PLACEHOLDERS.md
 //   node scripts/build.mjs --strict  refuse to build while any placeholder remains (used to publish)
-// --config=<file> and --out=<dir> build from another config into another folder (used by tests).
+// --config=<file> and --out=<dir> build from another config into another folder (used by tests);
+// --copy=<file> takes the pages' words from another file than site.copy.json.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadCopy } from '../src/lib/copy.mjs';
 import { createFacts, listPlaceholders } from '../src/lib/facts.mjs';
 import { HEAD_SCRIPT, renderPage } from '../src/lib/layout.mjs';
 import { REVIEW_NOTES } from '../src/lib/review-notes.mjs';
@@ -19,6 +21,8 @@ const strict = process.argv.includes('--strict');
 
 const config = JSON.parse(fs.readFileSync(CONFIG, 'utf8'));
 const placeholders = listPlaceholders(config);
+// Every word the pages show, as edited in Nick's Google Doc (README.md, Website text).
+const copy = loadCopy(JSON.parse(fs.readFileSync(path.resolve(option('copy') || path.join(ROOT, 'site.copy.json')), 'utf8')));
 
 if (strict && placeholders.length) {
   console.error(`Refusing to build for publishing: ${placeholders.length} placeholders remain in site.config.json:`);
@@ -68,13 +72,15 @@ if (!/^https:\/\/calendly\.com\/[\w-]+\/[\w-]+$/.test(calendlyUrl)) throw new Er
 for (const page of PAGES) {
   // Pages live at <slug>/index.html; links are relative so the site works under any base path.
   const prefix = page.slug && !page.is404 ? '../' : '';
+  const href = (slug) => (slug ? `${prefix}${slug}/` : prefix || './');
   const ctx = {
+    C: copy.forPage(href),
     F,
     site,
     csp,
     year,
     calendlyUrl,
-    href: (slug) => (slug ? `${prefix}${slug}/` : prefix || './'),
+    href,
     asset: (p, bust = true) => `${prefix}assets/${p}${bust && versions[p] ? `?v=${versions[p]}` : ''}`,
   };
   const html = renderPage(ctx, page, page.main);
@@ -83,6 +89,8 @@ for (const page of PAGES) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
+const unshown = copy.unused();
+if (unshown.length) throw new Error(`site.copy.json holds words no page shows: ${unshown.join(', ')}`);
 
 // GitHub Pages: serve files as they are, without Jekyll.
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
