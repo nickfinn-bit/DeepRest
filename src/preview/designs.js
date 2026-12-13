@@ -2,11 +2,11 @@
 // then adds a bar to click through the designs. The choice is kept across pages.
 (function () {
   var DESIGNS = [
-    { id: 'perel', name: 'Esther Perel style' },
+    { id: 'perel', name: 'Esther Perel style (live since 13 Dec)' },
     { id: 'guralnik', name: 'Orna Guralnik style' },
     { id: 'winch', name: 'Guy Winch style' },
     { id: 'epstein', name: 'Mark Epstein style' },
-    { id: 'current', name: 'Current redesign' },
+    { id: 'current', name: 'New York design (before Perel)' },
   ];
   var KEY = 'deeprest-design';
   var ids = DESIGNS.map(function (d) { return d.id; });
