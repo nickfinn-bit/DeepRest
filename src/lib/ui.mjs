@@ -4,7 +4,6 @@ import { icons } from './icons.mjs';
 // Small whole numbers as words, for running text: 5 -> "five".
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 export const inWords = (n) => WORDS[n] ?? String(n);
-export const capitalise = (s) => s.replace(/^./, (c) => c.toUpperCase());
 
 // A page's opening: the title large and light, and a lead. No label above it.
 export const pageHead = ({ title, lead }) => `
@@ -41,45 +40,28 @@ export const row = ({ id, title, body, className = '', anchor = '' }) => `
   </div>
 </section>`;
 
-// His background and his approach, in his own words, with only the words that join them.
-// He gave his tense ("is going on to Cambridge"); no course title, college, year or grade is added.
-export const background = ({ F }) => {
-  const b = (k) => F.text(`mentor.background.${k}`);
-  return `${F.text('mentor.firstName')} grew up in ${b('grewUp')}. He engaged with ${b('subject')} and studied it, and went to ${b('university')}, where he continued studying it. He is going on to ${b('nextUniversity')} to do ${b('nextDegree')}.`;
-};
-
-export const approach = ({ F }) =>
-  `His approach has always been ${F.text('mentor.background.approach')}: ${F.text('mentor.background.approachQuestion')}`;
-
 // His LinkedIn profile picture, at LinkedIn's 400 and 800 pixel sizes.
 export const portrait = ({ F, asset }, { className = 'portrait', sizes = '(min-width: 48rem) 25rem, 100vw', eager = false } = {}) =>
   `<img class="${className}" src="${asset(F.value('mentor.photo.src'))}" srcset="${asset(F.value('mentor.photo.srcSmall'))} ${F.value('mentor.photo.smallWidth')}w, ${asset(F.value('mentor.photo.src'))} ${F.value('mentor.photo.width')}w" sizes="${sizes}" width="${F.value('mentor.photo.width')}" height="${F.value('mentor.photo.height')}" alt="${F.plain('mentor.name')}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
 
 // How Calendly lets a visitor book all five free sessions: one at a time. The numerals
-// come from the stylesheet, so the page's text carries no figure beyond his facts.
-export const bookingSteps = ({ F }, { headingLevel = 3 } = {}) => {
-  const free = inWords(F.value('offer.freeSessions'));
+// come from the stylesheet, so the page's text carries no figure beyond his facts. The words
+// are in site.copy.json (section "book", step1 to step3).
+export const bookingSteps = ({ C }, { headingLevel = 3 } = {}) => {
   const h = `h${headingLevel}`;
+  const step = (n) => `
+  <li>
+    <${h}>${C.text(`book.step${n}.title`)}</${h}>
+    <p>${C(`book.step${n}.text`)}</p>
+  </li>`;
   return `
-<ol class="steps">
-  <li>
-    <${h}>Book your first session</${h}>
-    <p>Choose a day and time in the booking calendar, then confirm it with your name and email address. Calendly emails you a confirmation.</p>
-  </li>
-  <li>
-    <${h}>Book the next one</${h}>
-    <p>Calendly books one session at a time. Once it has confirmed a session, choose “Book another session” under the calendar, or open this page again, and pick your next time.</p>
-  </li>
-  <li>
-    <${h}>Repeat until all ${free} are booked</${h}>
-    <p>Each session has its own confirmation email, with links to move or cancel it.</p>
-  </li>
+<ol class="steps">${step(1)}${step(2)}${step(3)}
 </ol>`;
 };
 
 // The way to begin: one button and one plain link (by default, to ask a question first).
-export const action = (ctx, more = `<a class="more" href="${ctx.href('contact')}">Ask a question first</a>`) =>
-  `<p class="action"><a class="btn" href="${ctx.href('book')}">Book a free session</a>${more}</p>`;
+export const action = (ctx, more = `<a class="more" href="${ctx.href('contact')}">${ctx.C.text('site.askFirst')}</a>`) =>
+  `<p class="action"><a class="btn" href="${ctx.href('book')}">${ctx.C.text('site.book')}</a>${more}</p>`;
 
 // The last row of a page: a plain label, at most one sentence, and the way to begin. With no
 // title it is the button and link alone, in the words' column under a hairline.
