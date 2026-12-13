@@ -2,7 +2,7 @@
 
 Nick asked on 5 December 2026 for deepestrest.com to be redesigned from the websites of "the four best, most famed psychotherapists in New York", as it "currently looks like AI slop". The four chosen were Esther Perel, Orna Guralnik, Guy Winch and Mark Epstein. The study of their sites (why each was chosen, captures, measurements) is kept off the public repository, in `.private/design-research/NY-PSYCHOTHERAPISTS.md`. This file sets out what the redesign takes from them and how each of the site's 9 pages carries it.
 
-The redesign is built in `src/`, the site's only source. It has been live at https://deepestrest.com/ since 12 December 2026, with four alternative styles of it at /designs/ for Nick to choose from; publishing is done by hand (README, Publishing). As with October's three designs (`DESIGN-VERSIONS.md`), it takes their craft only: type, proportion, colour, the order of things. Their words, images, logos and code are not used.
+The redesign is built in `src/`, the site's only source. It has been live at https://deepestrest.com/ since 12 December 2026, with four alternative styles of it at /designs/ for Nick to choose from. On 13 December 2026 he chose the Esther Perel style: parchment, cream, blush and sage bands in one centred column, the light serif over Albert Sans, a floating white header, pill buttons, the portrait cut by an arc, and an indigo footer. It is live, laid over this design by `data-design="perel"` on every page (README, Designs); the sections below describe the design under it. Publishing is done by hand (README, Publishing). As with October's three designs (`DESIGN-VERSIONS.md`), it takes their craft only: type, proportion, colour, the order of things. Their words, images, logos and code are not used.
 
 ## About
 
